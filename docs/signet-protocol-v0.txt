@@ -46,20 +46,19 @@ Status of This Memo
    only protocol-level questions.
 
    Version 0 is experimental. Wire formats, route names and identifiers
-   may change without notice in later versions. The reference code has
-   not had an independent security audit.
+   may change without notice in later versions.
 
 Copyright Notice
 
    Copyright (c) 2026 Jerzy Foss.
 
    This document is licensed under the Creative Commons Attribution 4.0
+   International License (CC BY 4.0),
 
 Foss                    Expires 15 May 2027                     [Page 1]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   International License (CC BY 4.0),
    <https://creativecommons.org/licenses/by/4.0/>. You may copy, adapt
    and redistribute it in any medium or format, including commercially,
    provided that you credit the author, link to the license, and
@@ -79,7 +78,7 @@ Table of Contents
    2.  Protocol Overview ............................................ 10
       2.1.  Accounts and Clients .................................... 11
       2.2.  Domains, Directory and Log .............................. 11
-      2.3.  Three Tiers of Visibility ............................... 12
+      2.3.  Three Tiers of Visibility ............................... 11
       2.4.  First Contact and Conversations ......................... 12
       2.5.  Metadata Protection ..................................... 12
       2.6.  Components and Calls .................................... 12
@@ -88,7 +87,7 @@ Table of Contents
       3.1.  Overview ................................................ 15
       3.2.  Canonical JSON and Signatures ........................... 15
       3.3.  Identity Key ............................................ 17
-      3.4.  Client Certificates ..................................... 18
+      3.4.  Client Certificates ..................................... 17
          3.4.1.  Client Kinds ....................................... 19
          3.4.2.  Scopes ............................................. 19
          3.4.3.  Active Clients ..................................... 20
@@ -113,12 +112,12 @@ Table of Contents
       4.3.  Public Card ............................................. 32
          4.3.1.  Intake Agent ....................................... 33
       4.4.  Contact View ............................................ 34
+      4.5.  Directory Entries ....................................... 35
 
 Foss                    Expires 15 May 2027                     [Page 2]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      4.5.  Directory Entries ....................................... 35
       4.6.  Domain Authentication ................................... 36
       4.7.  Remote Lookup ........................................... 37
       4.8.  Releasing the Contact View .............................. 38
@@ -142,13 +141,13 @@ Experimental           Signet Protocol, Version 0          November 2026
       5.9.  Monitoring .............................................. 48
       5.10.  Log Trust .............................................. 48
       5.11.  Open Issues ............................................ 48
-   6.  Discovery .................................................... 49
-      6.1.  Overview ................................................ 49
+   6.  Discovery .................................................... 48
+      6.1.  Overview ................................................ 48
       6.2.  Domain Policy ........................................... 49
       6.3.  DNS Record .............................................. 50
       6.4.  Fetching the Policy ..................................... 51
       6.5.  Caching and Downgrade Resistance ........................ 52
-      6.6.  Running Alongside Existing Mail ......................... 53
+      6.6.  Running Alongside Existing Mail ......................... 52
       6.7.  Open Issues ............................................. 53
       6.8.  Clustered Homes ......................................... 53
          6.8.1.  Overview ........................................... 53
@@ -165,147 +164,146 @@ Experimental           Signet Protocol, Version 0          November 2026
          6.9.1.  Overview ........................................... 59
          6.9.2.  The Operators Statement ............................ 60
          6.9.3.  Home Keys and Server Calls ......................... 61
-         6.9.4.  What the Domain Owner Keeps ........................ 62
-         6.9.5.  Delivery to Many Homes ............................. 63
+         6.9.4.  What the Domain Owner Keeps ........................ 61
+         6.9.5.  Delivery to Many Homes ............................. 62
          6.9.6.  Reading and Registering ............................ 64
          6.9.7.  Security Considerations and Open Issues ............ 65
    7.  Requests and Admission ....................................... 65
       7.1.  Overview ................................................ 65
-      7.2.  Request Body ............................................ 66
+      7.2.  Request Body ............................................ 65
+      7.3.  Sealing ................................................. 67
 
 Foss                    Expires 15 May 2027                     [Page 3]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      7.3.  Sealing ................................................. 67
-      7.4.  Sending ................................................. 69
+      7.4.  Sending ................................................. 68
       7.5.  Opening and Verifying ................................... 69
-      7.6.  Introductions ........................................... 70
-      7.7.  Admission ............................................... 71
+      7.6.  Introductions ........................................... 69
+      7.7.  Admission ............................................... 70
       7.8.  Lookalike Domains ....................................... 71
-      7.9.  Shared Contacts ......................................... 72
+      7.9.  Shared Contacts ......................................... 71
       7.10.  Errors ................................................. 73
-      7.11.  Requests Through a Domain Intake ....................... 74
+      7.11.  Requests Through a Domain Intake ....................... 73
       7.12.  Open Issues ............................................ 74
-   8.  Threads and Messages ......................................... 75
-      8.1.  Overview ................................................ 75
+   8.  Threads and Messages ......................................... 74
+      8.1.  Overview ................................................ 74
       8.2.  MLS Profile ............................................. 75
-      8.3.  Key Packages ............................................ 76
-      8.4.  Message Body ............................................ 77
+      8.3.  Key Packages ............................................ 75
+      8.4.  Message Body ............................................ 76
          8.4.1.  HTML Content ....................................... 78
       8.5.  Starting a Thread ....................................... 79
-      8.6.  Welcomes ................................................ 80
+      8.6.  Welcomes ................................................ 79
       8.7.  Sending and Receiving Messages .......................... 80
       8.8.  Membership Changes ...................................... 81
-      8.9.  Attachments ............................................. 83
-      8.10.  Client State ........................................... 84
+      8.9.  Attachments ............................................. 82
+      8.10.  Client State ........................................... 83
       8.11.  Open Issues ............................................ 84
-   9.  Intents and Grants ........................................... 85
-      9.1.  Overview ................................................ 85
-      9.2.  Intent Format ........................................... 85
+   9.  Intents and Grants ........................................... 84
+      9.1.  Overview ................................................ 84
+      9.2.  Intent Format ........................................... 84
       9.3.  Core Intents ............................................ 85
          9.3.1.  Payment Intents .................................... 86
-         9.3.2.  Information Requests and Disclosure ................ 87
+         9.3.2.  Information Requests and Disclosure ................ 86
       9.4.  Sender-Side Authority ................................... 88
       9.5.  Receiver-Side Authority ................................. 88
       9.6.  Grants .................................................. 89
          9.6.1.  Grant Format ....................................... 89
          9.6.2.  Grant Validation ................................... 90
          9.6.3.  Revoking a Grant ................................... 90
-      9.7.  Errors .................................................. 91
+      9.7.  Errors .................................................. 90
       9.8.  Open Issues ............................................. 91
    10.  Delivery and Metadata Protection ............................ 91
       10.1.  Overview ............................................... 91
       10.2.  Submission ............................................. 92
-         10.2.1.  Signed Delivery ................................... 94
-         10.2.2.  Local Delivery .................................... 94
+         10.2.1.  Signed Delivery ................................... 93
+         10.2.2.  Local Delivery .................................... 93
       10.3.  Delivery Tokens ........................................ 94
          10.3.1.  Tokens ............................................ 94
          10.3.2.  Registration ...................................... 94
-         10.3.3.  Parking ........................................... 95
-      10.4.  Oblivious HTTP ......................................... 95
-         10.4.1.  Gateway ........................................... 95
-         10.4.2.  Relay ............................................. 96
-         10.4.3.  Use by Home Servers ............................... 97
-      10.5.  Anonymous Requests ..................................... 97
-         10.5.1.  Token Type ........................................ 97
-         10.5.2.  Obtaining a Token ................................. 97
-         10.5.3.  Redeeming a Token ................................. 98
+         10.3.3.  Parking ........................................... 94
+      10.4.  Oblivious HTTP ......................................... 94
+         10.4.1.  Gateway ........................................... 94
+         10.4.2.  Relay ............................................. 95
+         10.4.3.  Use by Home Servers ............................... 96
+      10.5.  Anonymous Requests ..................................... 96
+         10.5.1.  Token Type ........................................ 96
+         10.5.2.  Obtaining a Token ................................. 96
+         10.5.3.  Redeeming a Token ................................. 97
+      10.6.  Relaying and Retries ................................... 98
 
 Foss                    Expires 15 May 2027                     [Page 4]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      10.6.  Relaying and Retries ................................... 98
-         10.6.1.  Batching .......................................... 99
+         10.6.1.  Batching .......................................... 98
          10.6.2.  Cover Traffic (Optional) .......................... 99
       10.7.  Mailbox ............................................... 101
       10.8.  Open Issues ........................................... 102
-   11.  Humans-only Mail and Escrow ................................ 103
-      11.1.  Principle ............................................. 103
+   11.  Humans-only Mail and Escrow ................................ 102
+      11.1.  Principle ............................................. 102
       11.2.  Humans-only Requests .................................. 103
-      11.3.  Audience Policy ....................................... 104
-      11.4.  Humans-only Threads ................................... 104
-      11.5.  Escrow ................................................ 105
-      11.6.  Humans-only Plain Email ............................... 105
+      11.3.  Audience Policy ....................................... 103
+      11.4.  Humans-only Threads ................................... 103
+      11.5.  Escrow ................................................ 104
+      11.6.  Humans-only Plain Email ............................... 104
       11.7.  Open Issues ........................................... 105
-   12.  Live Sessions and Handoff .................................. 106
-      12.1.  Overview .............................................. 106
-      12.2.  Offering a Session .................................... 106
-      12.3.  Session Token ......................................... 107
-      12.4.  Host Gateway .......................................... 107
-      12.5.  Joining and Ending .................................... 108
-      12.6.  Handoff to a Human .................................... 108
-      12.7.  Open Issues ........................................... 109
-   13.  Interoperability with Email ................................ 109
-      13.1.  Overview .............................................. 109
-      13.2.  Outbound Plain Email .................................. 109
-         13.2.1.  Routes ........................................... 109
-         13.2.2.  The Signet Header Field .......................... 110
-      13.3.  Inbound Plain Email ................................... 111
-      13.4.  Reading Plain Email ................................... 112
-      13.5.  Checking a Signet Header .............................. 112
-      13.6.  Gmail Mode ............................................ 113
-      13.7.  Choosing Between Signet and Email ..................... 113
-      13.8.  Outbound Transport .................................... 113
-      13.9.  Open Issues ........................................... 113
-   14.  Security Considerations .................................... 114
-      14.1.  Threat Model .......................................... 114
-      14.2.  What a Home Server Can and Cannot Do .................. 114
+   12.  Live Sessions and Handoff .................................. 105
+      12.1.  Overview .............................................. 105
+      12.2.  Offering a Session .................................... 105
+      12.3.  Session Token ......................................... 106
+      12.4.  Host Gateway .......................................... 106
+      12.5.  Joining and Ending .................................... 107
+      12.6.  Handoff to a Human .................................... 107
+      12.7.  Open Issues ........................................... 108
+   13.  Interoperability with Email ................................ 108
+      13.1.  Overview .............................................. 108
+      13.2.  Outbound Plain Email .................................. 108
+         13.2.1.  Routes ........................................... 108
+         13.2.2.  The Signet Header Field .......................... 109
+      13.3.  Inbound Plain Email ................................... 110
+      13.4.  Reading Plain Email ................................... 111
+      13.5.  Checking a Signet Header .............................. 111
+      13.6.  Gmail Mode ............................................ 112
+      13.7.  Choosing Between Signet and Email ..................... 112
+      13.8.  Outbound Transport .................................... 112
+      13.9.  Open Issues ........................................... 112
+   14.  Security Considerations .................................... 113
+      14.1.  Threat Model .......................................... 113
+      14.2.  What a Home Server Can and Cannot Do .................. 113
       14.3.  Trust on First Use .................................... 114
-      14.4.  Identity Key Loss and Compromise ...................... 115
-      14.5.  Client Compromise and Revocation ...................... 115
-      14.6.  Transparency Log ...................................... 116
-      14.7.  Signatures and Canonicalization ....................... 116
-      14.8.  Replay ................................................ 116
-      14.9.  Agents and Authority .................................. 117
-      14.10.  Spoofing ............................................. 117
-      14.11.  Denial of Service .................................... 117
-      14.12.  Implementation Status ................................ 118
-   15.  Privacy Considerations ..................................... 118
-      15.1.  What Each Party Learns ................................ 118
-      15.2.  Directory Enumeration ................................. 119
-      15.3.  What the Card Reveals ................................. 119
-      15.4.  Requester Hashes ...................................... 120
-      15.5.  Metadata That Still Shows ............................. 120
-      15.6.  Contacts and Labels ................................... 120
-      15.7.  Escrow ................................................ 121
+      14.4.  Identity Key Loss and Compromise ...................... 114
+      14.5.  Client Compromise and Revocation ...................... 114
+      14.6.  Transparency Log ...................................... 115
+      14.7.  Signatures and Canonicalization ....................... 115
+      14.8.  Replay ................................................ 115
+      14.9.  Agents and Authority .................................. 116
+      14.10.  Spoofing ............................................. 116
+      14.11.  Denial of Service .................................... 116
+   15.  Privacy Considerations ..................................... 117
+      15.1.  What Each Party Learns ................................ 117
+      15.2.  Directory Enumeration ................................. 118
+      15.3.  What the Card Reveals ................................. 118
+      15.4.  Requester Hashes ...................................... 118
+      15.5.  Metadata That Still Shows ............................. 119
+      15.6.  Contacts and Labels ................................... 119
+      15.7.  Escrow ................................................ 119
+      15.8.  Retention ............................................. 119
+   16.  IANA Considerations ........................................ 120
 
 Foss                    Expires 15 May 2027                     [Page 5]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      15.8.  Retention ............................................. 121
-   16.  IANA Considerations ........................................ 121
-      16.1.  Well-Known URI ........................................ 121
-      16.2.  Underscored DNS Node Name ............................. 121
-      16.3.  Message Header Fields ................................. 121
-      16.4.  Signet Intent Names ................................... 121
-      16.5.  Values Used Without Registration ...................... 122
-   17.  References ................................................. 122
-      17.1.  Normative References .................................. 122
-      17.2.  Informative References ................................ 123
-   Author's Address ................................................ 124
+      16.1.  Well-Known URI ........................................ 120
+      16.2.  Underscored DNS Node Name ............................. 120
+      16.3.  Message Header Fields ................................. 120
+      16.4.  Signet Intent Names ................................... 120
+      16.5.  Values Used Without Registration ...................... 120
+   17.  References ................................................. 121
+      17.1.  Normative References .................................. 121
+      17.2.  Informative References ................................ 122
+   Author's Address ................................................ 123
 
 1.  Introduction
 
@@ -349,13 +347,13 @@ Experimental           Signet Protocol, Version 0          November 2026
        recipient's own clients, not its server, decide who is admitted.
 
    5.  Treat agents as first-class, bounded clients. Agents have their
+       own keys and certificates. What they may do is set by private
+       scopes and limits, and by per-counterparty grants that the
 
 Foss                    Expires 15 May 2027                     [Page 6]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-       own keys and certificates. What they may do is set by private
-       scopes and limits, and by per-counterparty grants that the
        counterparty can verify.
 
    6.  Encrypt content end to end. Servers store and forward only
@@ -408,13 +406,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    *  All binary values in JSON are base64url without padding (Section 5
       of [RFC4648]), written "b64u" below.
    *  Signing and agreement public keys, and signatures, are b64u of a
+      suite byte and the key or signature bytes (Section 3.2.1).
+   *  A hash written as a string has the form sha256: followed by the
 
 Foss                    Expires 15 May 2027                     [Page 7]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      suite byte and the key or signature bytes (Section 3.2.1).
-   *  A hash written as a string has the form sha256: followed by the
       b64u SHA-256 digest of the input.
    *  Timestamps are strings in the format produced by ECMAScript
       Date.prototype.toISOString, for example 2026-11-11T09:30:00.000Z.
@@ -467,13 +465,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                    | owner.                                       |
    +--------------------+----------------------------------------------+
    | Agent              | A software client that acts for the owner    |
+   |                    | within scopes and limits. Also called an     |
+   |                    | assistant.                                   |
 
 Foss                    Expires 15 May 2027                     [Page 8]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   |                    | within scopes and limits. Also called an     |
-   |                    | assistant.                                   |
    +--------------------+----------------------------------------------+
    | Escrow client      | An org-escrow client. It holds read:* and    |
    |                    | receives every request, thread and           |
@@ -526,13 +524,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    +--------------------+----------------------------------------------+
    | Intent             | A typed, machine-readable action carried in  |
    |                    | a request or message, such as                |
+   |                    | schedule.propose.                            |
+   +--------------------+----------------------------------------------+
 
 Foss                    Expires 15 May 2027                     [Page 9]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   |                    | schedule.propose.                            |
-   +--------------------+----------------------------------------------+
    | Scope              | A string in a client certificate that limits |
    |                    | what a client may do, such as send or        |
    |                    | intent:schedule.*. Scopes are private to the |
@@ -585,13 +583,13 @@ Experimental           Signet Protocol, Version 0          November 2026
     | example.com      |------------------------>| example.net      |
     +--+----+----+--+--+                         +------------------+
        |    |    |  |                                      ^
+       |    |    |  |   sealed and      +-------------+    |
+       |    |    |  +------------------>| OHTTP relay |----+
 
 Foss                    Expires 15 May 2027                    [Page 10]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-       |    |    |  |   sealed and      +-------------+    |
-       |    |    |  +------------------>| OHTTP relay |----+
        |    |    |      anonymous       +-------------+  to the OHTTP
        |    |    |                                       gateway
        |    |    v
@@ -643,14 +641,14 @@ Experimental           Signet Protocol, Version 0          November 2026
    leaf at the address's VRF index. Clients pin identity keys on first
    use, follow the key chain on the card when a key changes, and treat
    any other change as an identity change.
+2.3.  Three Tiers of Visibility
+
+   *  The public card, for anyone: the identity key, unlabeled request
 
 Foss                    Expires 15 May 2027                    [Page 11]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-2.3.  Three Tiers of Visibility
-
-   *  The public card, for anyone: the identity key, unlabeled request
       keys, keys for humans-only mail, the intake agent if any, and the
       key chain.
 
@@ -702,14 +700,14 @@ Experimental           Signet Protocol, Version 0          November 2026
       /v0/recovery/{local} (recovery only).
 
    *  *Client* (device, agent, tool or escrow):
+      *  → own home server only, with client-signed requests: lookup,
+         claim, transparency queries, submit, mailbox, contacts, view
+         grants, delivery tokens, key packages, blobs, legacy send and
 
 Foss                    Expires 15 May 2027                    [Page 12]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      *  → own home server only, with client-signed requests: lookup,
-         claim, transparency queries, submit, mailbox, contacts, view
-         grants, delivery tokens, key packages, blobs, legacy send and
          attest, Privacy Pass issuer key and tokens.
       *  → DNS and the policy host of any domain, through the resolver
          (_signet TXT, /.well-known/signet.json).
@@ -761,14 +759,14 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    The following path shows a first contact from alice@example.com to
    bob@example.net, Bob's acceptance, and one thread message. It assumes
+   both domains publish policies and Bob's domain accepts Privacy Pass.
+
+   1.   Alice's client resolves example.net: it reads
 
 Foss                    Expires 15 May 2027                    [Page 13]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   both domains publish policies and Bob's domain accepts Privacy Pass.
-
-   1.   Alice's client resolves example.net: it reads
         _signet.example.net TXT and fetches the policy from the host it
         names (Section 6).
    2.   Alice's client asks its home server GET
@@ -820,14 +818,14 @@ Experimental           Signet Protocol, Version 0          November 2026
         /v0/claim), creates an MLS group, registers the thread's
         delivery-token hash, and submits the welcome. The welcome to
         Alice is sealed with Alice's reply token, so it carries no
+        sender.
+
+   12.  Alice's server accepts the welcome because the reply token
 
 Foss                    Expires 15 May 2027                    [Page 14]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-        sender.
-
-   12.  Alice's server accepts the welcome because the reply token
         hashes to a value Alice registered. Alice's clients check every
         member in the welcome against its owner's contact view, join,
         and register the new delivery-token hash.
@@ -879,13 +877,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    where it applies.
    A hash of an object, written H(o), is sha256: followed by the b64u
    SHA-256 digest of UTF-8(JCS(o)).
+   A conforming implementation MUST reject non-I-JSON input when signing
+   or verifying rather than serialize it.
 
 Foss                    Expires 15 May 2027                    [Page 15]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   A conforming implementation MUST reject non-I-JSON input when signing
-   or verifying rather than serialize it.
 3.2.1.  Algorithm Suites
 
    Every signing public key, agreement public key and signature carries
@@ -938,13 +936,13 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    *  *The VRF (Section 5.2).* ECVRF has no standardised post-quantum
       replacement. An attacker with a quantum computer could recover
+      the VRF key from the public key and so enumerate the directory
+      offline, or forge a VRF proof. It cannot forge a log leaf or a
 
 Foss                    Expires 15 May 2027                    [Page 16]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-      the VRF key from the public key and so enumerate the directory
-      offline, or forge a VRF proof. It cannot forge a log leaf or a
       binding, which carry suite 1 signatures. A later version should
       replace the VRF; until then, directory enumeration protection
       lasts only as long as elliptic-curve discrete logarithms are hard.
@@ -996,14 +994,14 @@ Experimental           Signet Protocol, Version 0          November 2026
    storage and SHOULD NOT export it. A new client MUST generate its own
    signing and agreement keys and send only the public halves to the
    holder of the identity key for certification.
+3.4.  Client Certificates
+
+   A client is any key holder the identity key has approved. Each client
 
 Foss                    Expires 15 May 2027                    [Page 17]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-3.4.  Client Certificates
-
-   A client is any key holder the identity key has approved. Each client
    has a client certificate, carried in an add-client log entry.
       {
         "v": 0,
@@ -1055,14 +1053,14 @@ Experimental           Signet Protocol, Version 0          November 2026
    |           |          |          | the owner.                      |
    +-----------+----------+----------+---------------------------------+
    | notBefore | string   | yes      | Start of validity.              |
+   +-----------+----------+----------+---------------------------------+
+   | expires   | string   | yes      | End of validity.                |
+   +-----------+----------+----------+---------------------------------+
 
 Foss                    Expires 15 May 2027                    [Page 18]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   +-----------+----------+----------+---------------------------------+
-   | expires   | string   | yes      | End of validity.                |
-   +-----------+----------+----------+---------------------------------+
 3.4.1.  Client Kinds
 
    +============+=====================+===============+================+
@@ -1114,14 +1112,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    | admit       | The client's agreement key is listed as a request   |
    |             | key on the public card (Section 4.3).               |
    +-------------+-----------------------------------------------------+
+   | intent:NAME | An agent or tool may send the intent NAME (Section  |
+   |             | 9.4). intent:PREFIX.* covers a family.              |
+   +-------------+-----------------------------------------------------+
 
 Foss                    Expires 15 May 2027                    [Page 19]
 
 Experimental           Signet Protocol, Version 0          November 2026
-
-   | intent:NAME | An agent or tool may send the intent NAME (Section  |
-   |             | 9.4). intent:PREFIX.* covers a family.              |
-   +-------------+-----------------------------------------------------+
 
    Devices are not limited by intent: scopes. All clients, devices
    included, need send to submit and read:* to read.
@@ -1173,13 +1170,13 @@ Experimental           Signet Protocol, Version 0          November 2026
        3.10).
    The fingerprint is computed over the SHA-256 digest of the canonical
    JSON of body: each of its first 16 bytes, reduced modulo 32, picks a
+   character of the Crockford base32 alphabet, written in four groups of
+   four (for example 7K2M-QX9D-A4HT-0RWE). Both devices display it.
+
 
 Foss                    Expires 15 May 2027                    [Page 20]
 
 Experimental           Signet Protocol, Version 0          November 2026
-
-   character of the Crockford base32 alphabet, written in four groups of
-   four (for example 7K2M-QX9D-A4HT-0RWE). Both devices display it.
 
    *Link or QR code.* The request travels as signet:enroll?r= followed
    by the b64u of its canonical JSON. The channel is authenticated by
@@ -1232,12 +1229,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    source makes per day, and MUST delete slots once they expire. Because
    the server sees only SPAKE2 messages and ciphertext, it can neither
    learn the code nor substitute keys, and an attacker gets one guess at
+   a 40-bit secret per slot.
 
 Foss                    Expires 15 May 2027                    [Page 21]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   a 40-bit secret per slot.
 3.5.  Account Log
 
    The account log is an ordered list of entries. Each entry is signed
@@ -1291,12 +1288,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                     |                          | and MUST NOT     |
    |                     |                          | appear           |
    |                     |                          | elsewhere.       |
+   +---------------------+--------------------------+------------------+
 
 Foss                    Expires 15 May 2027                    [Page 22]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   +---------------------+--------------------------+------------------+
    | key-change          | change (SignedKeyLink)   | Changes the      |
    |                     |                          | identity key or  |
    |                     |                          | the recovery key |
@@ -1350,12 +1347,12 @@ Experimental           Signet Protocol, Version 0          November 2026
         },
         "sig": "Lx7v…"
       }
+   +==================+========+==================+====================+
 
 Foss                    Expires 15 May 2027                    [Page 23]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   +==================+========+==================+====================+
    | Field            | Type   | Required         | Meaning            |
    +==================+========+==================+====================+
    | link.type        | string | yes              | rotate,            |
@@ -1409,12 +1406,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    1.  If link.principal is not the state's principal, or link.from is
        not the state's identity key, fail ("changes a key that isn't
        current").
+   2.  If rotate: verify sig with the current identity key; set the
 
 Foss                    Expires 15 May 2027                    [Page 24]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   2.  If rotate: verify sig with the current identity key; set the
        identity key to to.
 
    3.  If set-recovery: verify sig with the current identity key; set
@@ -1468,12 +1465,12 @@ Experimental           Signet Protocol, Version 0          November 2026
            chain; add-client fails if cert.principal is not the
            principal, if cert.clientId was used before (even by a
            revoked client), or if cert.kind is org-escrow and the scopes
+           do not cover read:*, and otherwise adds it; revoke-client
 
 Foss                    Expires 15 May 2027                    [Page 25]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-           do not cover read:*, and otherwise adds it; revoke-client
            fails if the client id is unknown, adds it to the revoked
            set, and clears the intake if it was the intake; set-intake,
            if not null, fails unless the named client exists, has kind
@@ -1527,12 +1524,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    whether the change was a rotation or a recovery, and for its own
    address only when it was a recovery. A client SHOULD present a
    recovery more prominently than a rotation, because a recovery means
+   the old key was lost and may be in someone else's hands.
 
 Foss                    Expires 15 May 2027                    [Page 26]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   the old key was lost and may be in someone else's hands.
    The grant keys of a key history are the keys from the one that
    follows the last recovered mark to the current key. If there is no
    recovery, all keys are grant keys. A grant (Section 9.6) is valid
@@ -1586,12 +1583,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    3.  The owner generates a new identity key.
    4.  The owner appends a key-change entry with a recover link: from is
        the log's current identity key, to is the new key, recoveryKey is
+       the recovery key. Both the link and the entry are signed by the
 
 Foss                    Expires 15 May 2027                    [Page 27]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-       the recovery key. Both the link and the entry are signed by the
        recovery key.
    5.  The owner signs a new card and contact view with the new identity
        key and publishes them (Section 3.10.2).
@@ -1645,12 +1642,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    The home server:
    1.  returns 404 if {local} is not enrolled;
    2.  checks the publication (Section 3.10.1);
+   3.  returns 409 "log must extend the stored log" unless the new log
 
 Foss                    Expires 15 May 2027                    [Page 28]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   3.  returns 409 "log must extend the stored log" unless the new log
        is at least as long as the stored one and every stored entry has
        the same entry hash as the entry at the same position;
 
@@ -1704,12 +1701,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    | signet-nonce     | 16 random bytes, b64u, fresh for every call.   |
    |                  | Covered by the signature as the nonce field of |
    |                  | the signed object.                             |
+   +------------------+------------------------------------------------+
 
 Foss                    Expires 15 May 2027                    [Page 29]
 
 Experimental           Signet Protocol, Version 0          November 2026
-
-   +------------------+------------------------------------------------+
 
    The signed object is:
 
@@ -1763,12 +1759,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    Each tier is derived from the account log and signed by the identity
    key, except the log itself, which is signed entry by entry.
    +==============+=========================+==========================+
+   | Tier         | Who receives it         | What it contains         |
 
 Foss                    Expires 15 May 2027                    [Page 30]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   | Tier         | Who receives it         | What it contains         |
    +==============+=========================+==========================+
    | Public card  | Anyone who looks the    | Identity key, log head,  |
    |              | address up              | request keys, human      |
@@ -2470,13 +2466,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    changed binding, card or view, and an unbound leaf when it unenrolls
    an address. If the log refuses the append, the home server MUST NOT
    apply the change.
-
+   The leaf's bytes are UTF-8(JCS(leaf)). The leaf hash is SHA-256(0x00
 
 Foss                    Expires 15 May 2027                    [Page 42]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   The leaf's bytes are UTF-8(JCS(leaf)). The leaf hash is SHA-256(0x00
    || leafBytes), as in Section 2.1.1 of [RFC9162].
 
 5.3.1.  Domain Key Leaves
@@ -2530,12 +2525,12 @@ Experimental           Signet Protocol, Version 0          November 2026
 
       { "size": 57, "root": "b64u root hash",
         "ts": "2026-11-11T09:30:00.000Z", "sig": "…" }
+   sig is the log key's signature over {"type": "tree-head",
 
 Foss                    Expires 15 May 2027                    [Page 43]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   sig is the log key's signature over {"type": "tree-head",
    size, root, ts}. The log's public key is published with its URL in
    each domain policy that uses it (Section 6.2).
 5.5.1.  Witnesses and Cosignatures
@@ -2588,13 +2583,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    "..."}.
 
    +====================================+================+=============+
+   | Route                              | Authentication | Response    |
+   +====================================+================+=============+
 
 Foss                    Expires 15 May 2027                    [Page 44]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   | Route                              | Authentication | Response    |
-   +====================================+================+=============+
    | GET /v0/tree-head                  | None           | The current |
    |                                    |                | signed tree |
    |                                    |                | head.       |
@@ -2647,13 +2642,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                                    |                | position.   |
    |                                    |                | The body is |
    |                                    |                | a leaf.     |
+   +------------------------------------+----------------+-------------+
+   On POST /v0/append, the log MUST authenticate the calling domain
 
 Foss                    Expires 15 May 2027                    [Page 45]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   +------------------------------------+----------------+-------------+
-   On POST /v0/append, the log MUST authenticate the calling domain
    (Section 4.6) and MUST refuse with 403 a leaf whose v is not 0 or
    whose domain is not the calling domain. The reference log limits
    request bodies to 64 KiB.
@@ -2706,13 +2701,12 @@ Experimental           Signet Protocol, Version 0          November 2026
             is enrolled.
 
         4.  If P exists and the latest leaf is not unbound, fail with an
+            identity change (presented = none). If P exists and the leaf
+            is unbound, remove the pin.
 
 Foss                    Expires 15 May 2027                    [Page 46]
 
 Experimental           Signet Protocol, Version 0          November 2026
-
-            identity change (presented = none). If P exists and the leaf
-            is unbound, remove the pin.
 
         5.  Return "not enrolled".
    5.   Otherwise verify the entry:
@@ -2765,15 +2759,14 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    A client keeps the largest signed tree head it has seen from each
    log. On each new head h from log L, with stored head s:
+   1.  If h does not verify with L's key, fail.
+   2.  If s.size == h.size and s.root != h.root, fail: the log has
+       forked.
 
 Foss                    Expires 15 May 2027                    [Page 47]
 
 Experimental           Signet Protocol, Version 0          November 2026
 
-   1.  If h does not verify with L's key, fail.
-
-   2.  If s.size == h.size and s.root != h.root, fail: the log has
-       forked.
    3.  If s.size < h.size, fetch a consistency proof from s.size to
        h.size and verify it. If it fails, fail: the log has forked.
 
@@ -2820,11 +2813,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    *  *Withholding is bounded, not prevented.* A log or a network
       attacker can still serve a head up to 24 hours old. A leaf
       appended in that time is invisible to the client until then.
-
-Foss                    Expires 15 May 2027                    [Page 48]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 6.  Discovery
 
 6.1.  Overview
@@ -2833,6 +2821,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    serves a policy document over HTTPS. Discovery does not use MX
    records, so a domain can keep its existing mail provider for plain
    email and run Signet on a separate host. The design follows MTA-STS
+
+Foss                    Expires 15 May 2027                    [Page 48]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    [RFC8461]: a DNS record announces the policy, the policy is fetched
    over HTTPS from a host under the domain's control, and a cached
    policy resists downgrade.
@@ -2879,11 +2872,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    |             |        |          | record.                         |
    +-------------+--------+----------+---------------------------------+
    | mode        | string | yes      | enforce or testing (Section     |
-
-Foss                    Expires 15 May 2027                    [Page 49]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    |             |        |          | 6.5).                           |
    +-------------+--------+----------+---------------------------------+
    | maxAge      | number | yes      | Seconds a client may keep using |
@@ -2892,6 +2880,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    |             |        |          | 2592000 (30 days).              |
    +-------------+--------+----------+---------------------------------+
    | domainKey   | string | yes      | The domain's signing public     |
+
+Foss                    Expires 15 May 2027                    [Page 49]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    |             |        |          | key.                            |
    +-------------+--------+----------+---------------------------------+
    | vrfKey      | string | yes      | The domain's ECVRF public key   |
@@ -2938,11 +2931,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A domain announces Signet with a TXT record at _signet.<domain>:
 
       _signet.example.net.  IN TXT  "v=signet0; host=signet.example.net"
-
-Foss                    Expires 15 May 2027                    [Page 50]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    A client parses the TXT records as follows:
 
    1.  Join the character-strings of each TXT record into one string.
@@ -2951,6 +2939,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        followed by ; or the end of the string. If none matches, the
        domain does not support Signet.
    3.  Split the record on ;. Trim each part. Each part of the form
+
+Foss                    Expires 15 May 2027                    [Page 50]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
        key=value is a field; the key and value are trimmed and
        lowercased. Parts without exactly one = are ignored.
 
@@ -2997,20 +2990,19 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    2.  Otherwise the host belongs to a hosting provider. The client
        accepts it only if the DNS record carries dk (Section 6.9.2),
-
-Foss                    Expires 15 May 2027                    [Page 51]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
        domainKey hashes to dk, and serverSig is a valid signature
        by domainKey over UTF-8(JCS({"v": "signet0", "domain": D,
        "server": S, "replicas": R})), where D, S and R are the policy's
        domain, server and replicas (the member is omitted if replicas
        is absent). Any other policy counts as a failure for that host.
-
    The signature means the policy host cannot move the domain's traffic
    to a server the domain owner has not named. An attacker who also
    controls the DNS record can still replace dk, so the signature
+
+Foss                    Expires 15 May 2027                    [Page 51]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    removes the policy host from the trust path but not the zone.
 6.5.  Caching and Downgrade Resistance
 
@@ -3056,11 +3048,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    The DNS dk value does not override continuity, because an attacker
    who can answer DNS can also set dk. It does bind a first-use client
    to a key the zone owner chose (Section 6.9.2).
-
-Foss                    Expires 15 May 2027                    [Page 52]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 6.6.  Running Alongside Existing Mail
 
    Because discovery uses only _signet and the policy host, a domain can
@@ -3070,6 +3057,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    | Record                        | Value                             |
    +===============================+===================================+
    | MX, SPF, DKIM selectors,      | Unchanged.                        |
+
+Foss                    Expires 15 May 2027                    [Page 52]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    | _dmarc, _mta-sts              |                                   |
    +-------------------------------+-----------------------------------+
    | _signet.example.net TXT       | v=signet0;                        |
@@ -3115,11 +3107,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    domain whose homes belong to different operators.
 
    The design has four aims:
-
-Foss                    Expires 15 May 2027                    [Page 53]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    1.  Mail keeps flowing when a replica, or the provider that hosts
        it, fails. Replicas are found through _signet and the policy
        host, not through MX (Section 6.1), so an outage at the
@@ -3129,6 +3116,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        failover.
 
    3.  There are never two primaries accepting changes.
+
+Foss                    Expires 15 May 2027                    [Page 53]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    4.  Callers need no new configuration: the policy lists the replicas
        and the callers choose among them (Section 6.8.4).
    It does not spread load, allow writes on more than one replica at a
@@ -3174,21 +3166,20 @@ Experimental           Signet Protocol, Version 0          November 2026
 6.8.3.  Policy and Discovery
 
    The policy (Section 6.2) gains one field, replicas: an array of one
-
-Foss                    Expires 15 May 2027                    [Page 54]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    to seven base URLs, in order of preference, one for each replica that
    can become primary. Witnesses are never listed. When replicas is
    present, server MUST equal its first element, so that a client that
    ignores replicas still works. When it is absent, the home has one
    replica, server. All replicas serve the same policy.
-
    The host field of the DNS record (Section 6.3) MAY list several
    hostnames separated by commas. Each is checked as Section 6.3 says
    for a single host, and the candidate hosts are the listed ones, in
    order. Each replica serves the policy at /.well-known/signet.json
+
+Foss                    Expires 15 May 2027                    [Page 54]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    whatever its role and whether or not a primary exists, so discovery
    works during an election and does not depend on one host being up.
 
@@ -3233,11 +3224,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    retry. Pairing slots (Section 3.4.4) last ten minutes and
    are not replicated; a failover loses them, and the owner opens a
    new one.
-
-Foss                    Expires 15 May 2027                    [Page 55]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    Attachment ciphertext (Section 8.9) is not part of the log, since a
    file of tens of megabytes would otherwise sit in every replica's log
    and every snapshot. The primary keeps each blob beside its log and
@@ -3248,6 +3234,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    a replica that lacks a blob asks the others for it with a signed GET
    /v0/cluster/blob/{id} and keeps what it gets. A witness holds no
    blobs. Version 0 does not copy a blob again once the replicas that
+
+Foss                    Expires 15 May 2027                    [Page 55]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    held it are gone.
 
    Changes travel as batches of commands. Every replica applies the
@@ -3291,11 +3282,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        stand as candidates.
 
    4.  A replica that hears nothing from a primary for a random time
-
-Foss                    Expires 15 May 2027                    [Page 56]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
        between T and 2T first asks the others for a pre-vote: would
        they vote for it in the next term? A replica grants one only if
        the candidate's log is at least as up to date as its own, it
@@ -3307,6 +3293,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        unless configured. The primary sends a heartbeat every T/5.
 
    5.  An entry is committed once the primary has stored it on a
+
+Foss                    Expires 15 May 2027                    [Page 56]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
        majority of replicas and it, or a later entry, is from the
        primary's own term.
 
@@ -3350,11 +3341,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    sender's identifier, and a replica rejects a call whose sender is
    not in its configured membership. It also rejects a call whose
    signature it has already seen.
-
-Foss                    Expires 15 May 2027                    [Page 57]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +=====================+===========================================+
    | Route               | Meaning                                   |
    +=====================+===========================================+
@@ -3366,6 +3352,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                     | entries, commit } → { term, success,      |
    |                     | matchIndex }. Empty entries make it a     |
    |                     | heartbeat.                                |
+
+Foss                    Expires 15 May 2027                    [Page 57]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    +---------------------+-------------------------------------------+
    | /v0/cluster/        | { term, leader, index, snapshotTerm,      |
    | snapshot            | data } → { term, matchIndex }             |
@@ -3408,11 +3399,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 6.8.9.  Security Considerations
 
    *  *Replicas share a key.* A replica that is compromised can sign
-
-Foss                    Expires 15 May 2027                    [Page 58]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       as the home and read the replicated mailbox ciphertext, and keys
       for the OHTTP gateway and intake. All replicas of one home MUST
       belong to one operator. Operators who do not trust each other
@@ -3421,12 +3407,15 @@ Experimental           Signet Protocol, Version 0          November 2026
       holds: ciphertext, and the metadata a home sees. They never hold
       a key that opens a message. Copying that data to more places
       increases who can see the metadata.
-
    *  *Cluster calls are domain calls.* They are signed with the
       domain key and are accepted only from configured members. The
       cluster routes SHOULD NOT be reachable from the public Internet.
-
    *  *Replicas in the policy are trusted like server.* Section 6.7
+
+Foss                    Expires 15 May 2027                    [Page 58]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       already notes that server is unconstrained. replicas is the
       same, with more entries.
    *  *Signet-Primary is a hint.* A caller uses it only for URLs
@@ -3467,11 +3456,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    not hold, so a hostile operator's powers are these:
    +=====================+===========================================+
    | A hostile operator  | Why                                       |
-
-Foss                    Expires 15 May 2027                    [Page 59]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +=====================+===========================================+
    | cannot read         | Messages, attachments and legacy mail are |
    | message content     | encrypted to client keys. One exception:  |
@@ -3486,6 +3470,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    +---------------------+-------------------------------------------+
    | cannot speak for    | It holds no domain key (Section 6.9.4).   |
    | the domain          | It cannot bind an address to a key, add   |
+
+Foss                    Expires 15 May 2027                    [Page 59]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    |                     | to the transparency log, or sign an org   |
    |                     | claim.                                    |
    +---------------------+-------------------------------------------+
@@ -3526,11 +3515,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    +----------+--------+---------------------------------------------+
    | notAfter | string | When the statement expires. A client MUST   |
    |          |        | refuse an expired statement. This is how an |
-
-Foss                    Expires 15 May 2027                    [Page 60]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    |          |        | operator is removed: the owner signs a new  |
    |          |        | statement without it.                       |
    +----------+--------+---------------------------------------------+
@@ -3545,6 +3529,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    Every home serves the same policy. The domain owner signs the
    statement with the domain key, which operators do not hold, and
+
+Foss                    Expires 15 May 2027                    [Page 60]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    gives it to each operator to serve.
 
    A policy that carries operators is only as trustworthy as the domain
@@ -3585,11 +3574,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A home also signs the directory answers that say an address is not
    enrolled or is unlisted (Section 4). Such an answer carries home,
    the home key, and verifies under it when the key is in the verified
-
-Foss                    Expires 15 May 2027                    [Page 61]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    statement; an answer without home verifies under the domain key.
 6.9.4.  What the Domain Owner Keeps
 
@@ -3597,7 +3581,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    things, none of which a home does itself:
 
    *  Binding an address to an identity key (Section 4.2).
-
    *  Recording that binding, or its removal, in the transparency log.
    *  Signing organisation claims (Section 9.3.2).
 
@@ -3605,6 +3588,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    A home that needs one of these asks the owner's registrar. A home
    never gives the registrar a leaf or a binding to sign.
+
+Foss                    Expires 15 May 2027                    [Page 61]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    The registrar is a service the owner runs. A home calls it with a
    POST, signed with its home key as Section 6.9.3 describes. The
    registrar accepts a call only from a home in the owner's current
@@ -3644,11 +3632,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       signet-client, signet-ts, signet-nonce and signet-sig headers. The
       registrar checks, against the log it bound, that the client is
       active and may send, that the signature verifies and has not been
-
-Foss                    Expires 15 May 2027                    [Page 62]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       used before, that the path is /v0/legacy/attest or
       /v0/legacy/send, and that the body names the same recipients and
       subject as the request. A home cannot attest mail nobody asked
@@ -3664,6 +3647,10 @@ Experimental           Signet Protocol, Version 0          November 2026
    An endpoint client submits a message once, to its own domain
    (Section 10.2), and chooses the delivery id itself. It does not send
    a message to each recipient home. The submitting home does:
+
+Foss                    Expires 15 May 2027                    [Page 62]
+
+Experimental           Signet Protocol, Version 0          November 2026
 
    1.  For each recipient domain, the home delivers to every home in
        that domain's statement, at the same time. It sends each home
@@ -3703,11 +3690,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | Field  | Type   | Meaning                                        |
    +========+========+================================================+
    | id     | string | The delivery id.                               |
-
-Foss                    Expires 15 May 2027                    [Page 63]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +--------+--------+------------------------------------------------+
    | domain | string | The recipient domain.                          |
    +--------+--------+------------------------------------------------+
@@ -3723,6 +3705,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    +--------+--------+------------------------------------------------+
    A receiving home returns its receipt in the delivery response, in a
    field receipts, and includes no address it delivered through an
+
+Foss                    Expires 15 May 2027                    [Page 63]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    intake (Section 4.11), so an unlisted address answers as an unknown
    one does. A delivery that was queued and lands on a retry is proved
    to the sender in a mailbox item of kind receipt, with the payload
@@ -3762,11 +3749,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    2.  Registers delivery tokens, key packages, contacts and view
        grants with every home. A home that was unreachable misses the
-
-Foss                    Expires 15 May 2027                    [Page 64]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
        registration. The client keeps it and repeats it, in order, at
        its next sync, until the home answers. Key packages are counted
        at each home on every sync, so a home that missed an upload
@@ -3774,7 +3756,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    3.  Expects every home to know its account. The domain owner
        enrolls an address at every home.
-
    A client compares what its homes return. It notes, for each item,
    which homes delivered it. Once an item has been missing from a home
    that answered for longer than a grace period, while another home
@@ -3783,6 +3764,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    reference client uses ten minutes. A home that did not answer is not
    reported, and an item every home has is forgotten. Reports are
    evidence that a home is withholding mail or is behind, not proof.
+
+Foss                    Expires 15 May 2027                    [Page 64]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
 6.9.7.  Security Considerations and Open Issues
 
    *  *The VRF and intake keys are shared.* Homes answer lookups for
@@ -3821,11 +3807,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A sender who has no thread with a recipient sends a request. A
    request is small (at most 8192 bytes before sealing), says who the
    sender is, carries at most one typed intent and a short note, and is
-
-Foss                    Expires 15 May 2027                    [Page 65]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    sealed end to end to the recipient's request keys. The recipient's
    server sees the recipient, the size and, unless the request is
    anonymous, the sender. It never sees the content.
@@ -3842,6 +3823,11 @@ Experimental           Signet Protocol, Version 0          November 2026
           "from": "alice@example.com",
           "fromClient": "c_9f3kQm2vTq1xYb0aLcd8",
           "to": "bob@example.net",
+
+Foss                    Expires 15 May 2027                    [Page 65]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
           "subject": "Board pack for Thursday",
           "intent": { "name": "schedule.propose", "args": {
             "durationMin": 30, "window": "next week" } },
@@ -3880,11 +3866,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    +--------------+--------------+----------+--------------------------+
    | note         | string       | no       | At most 500 characters.  |
    +--------------+--------------+----------+--------------------------+
-
-Foss                    Expires 15 May 2027                    [Page 66]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    | introduction | Introduction | no       | Section 7.6.             |
    +--------------+--------------+----------+--------------------------+
    | grants       | Grant[]      | no       | Grants naming the        |
@@ -3901,6 +3882,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    |              |              |          | 10.3). Lets the          |
    |              |              |          | recipient send its       |
    |              |              |          | welcome sealed.          |
+
+Foss                    Expires 15 May 2027                    [Page 66]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    +--------------+--------------+----------+--------------------------+
    | audience     | string       | no       | humans: the sender asks  |
    |              |              |          | that no agent read this  |
@@ -3939,11 +3925,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    of the serialized signed request, the request, and zero bytes, so
    that the whole is a multiple of 1024 bytes. The receiver reads the
    length, ignores the padding, and MUST reject a plaintext whose
-
-Foss                    Expires 15 May 2027                    [Page 67]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    length is larger than the bytes after it or whose padding has a
    non-zero byte. The same rule applies to every other payload this
    document seals with HPKE: a request that an intake seals again
@@ -3960,6 +3941,10 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    *  KEM: X-Wing, 0x647a (Section 3.2.1);
    *  KDF: HKDF-SHA256;
+
+Foss                    Expires 15 May 2027                    [Page 67]
+
+Experimental           Signet Protocol, Version 0          November 2026
 
    *  AEAD: AES-256-GCM;
 
@@ -3998,11 +3983,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                     |              |          | client id.        |
    +---------------------+--------------+----------+-------------------+
    | copies[].sealed.enc | string       | yes      | The HPKE          |
-
-Foss                    Expires 15 May 2027                    [Page 68]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    |                     |              |          | encapsulated key. |
    +---------------------+--------------+----------+-------------------+
    | copies[].sealed.ct  | string       | yes      | The HPKE          |
@@ -4019,6 +3999,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    2.  releases its contact view to the recipient (Section 4.8);
    3.  builds and seals the request, including grants it holds that name
        the recipient;
+
+Foss                    Expires 15 May 2027                    [Page 68]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    4.  submits it with kind request (Section 10.2), anonymously if the
        recipient's domain accepts Privacy Pass, unless told otherwise
        (Section 10.5);
@@ -4056,11 +4041,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A client SHOULD keep the verified senderView, so that it can add the
    sender's clients to a thread while that view remains current (Section
    5.8, step 11).
-
-Foss                    Expires 15 May 2027                    [Page 69]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 7.6.  Introductions
 
    An introduction is a contact's signed statement that a sender may
@@ -4078,6 +4058,11 @@ Experimental           Signet Protocol, Version 0          November 2026
         },
         "sig": "…",
         "introducerView": { "view": { "…": "…" }, "sig": "…" }
+
+Foss                    Expires 15 May 2027                    [Page 69]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       }
    +=======================+============+==========+===================+
    | Field                 | Type       | Required | Meaning           |
@@ -4115,11 +4100,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                       |            |          | current contact   |
    |                       |            |          | view.             |
    +-----------------------+------------+----------+-------------------+
-
-Foss                    Expires 15 May 2027                    [Page 70]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    The introducer gives the introduction to the sender out of band or in
    a thread; the sender includes it in its request.
 
@@ -4137,6 +4117,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    Each account has an admission policy:
       { "contacts": ["carol@example.org"],
+
+Foss                    Expires 15 May 2027                    [Page 70]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
         "trustedDomains": ["example.org"] }
    An address is trusted by the account me if, after normalization:
    1.  it is in contacts (reason contact); or
@@ -4173,12 +4158,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    The known domains for an account are its own domain, its trusted
    domains and the domains of its contacts. A domain d is a lookalike of
    a known domain k if d is not itself known and either:
-
-
-Foss                    Expires 15 May 2027                    [Page 71]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    *  skeleton(d) == skeleton(k); or
    *  both are at least 6 characters long and their Levenshtein distance
       is at most 1.
@@ -4197,6 +4176,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    the same lookalikes, so the account's contacts and trusted domains
    are kept on its home server. The home server holds them encrypted
    and cannot read them.
+
+Foss                    Expires 15 May 2027                    [Page 71]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    The document is the JSON object {"v": 0, "contacts": [...],
    "trustedDomains": [...]}, with entries lowercased, padded as in
    Section 7.3 and encrypted with AES-256-GCM under the contacts key:
@@ -4232,12 +4216,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    Every key in wraps MUST be an active client of the account (Section
    3.4.3); otherwise the PUT is refused with 400.
    A client keeps the contacts as follows:
-
-
-Foss                    Expires 15 May 2027                    [Page 72]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    1.  A client with no key and nothing stored (epoch 0) makes a key,
        encrypts its own lists, and PUTs epoch 1 with a wrap for every
        active client of the account.
@@ -4256,8 +4234,12 @@ Experimental           Signet Protocol, Version 0          November 2026
        and PUTs the next epoch with wraps for the active clients only.
    5.  A client MUST remember the highest version and epoch it has
        seen from each home and MUST refuse an answer with a lower one.
-
    A domain with several homes (Section 6.9) has a separate document
+
+Foss                    Expires 15 May 2027                    [Page 72]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    at each. A client PUTs a change to every home and reads from the
    first that answers, and repeats a PUT that a home missed (Section
    6.9.6).
@@ -4292,11 +4274,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | in the log             |                  |                       |
    +------------------------+------------------+-----------------------+
    | Signing client not an  | Recipient client | Rejected.             |
-
-Foss                    Expires 15 May 2027                    [Page 73]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    | active member of the   |                  |                       |
    | sender's view          |                  |                       |
    +------------------------+------------------+-----------------------+
@@ -4315,9 +4292,13 @@ Experimental           Signet Protocol, Version 0          November 2026
    limit, the signature, any Privacy Pass token and the delivery routes.
    A humans-only request is also sealed to the intake; the server
    applies the audience in step 4.
-
    On receiving a request with a copy for its intake keyId, the
    recipient's home server:
+
+Foss                    Expires 15 May 2027                    [Page 73]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    1.  MUST apply the same per-sender, per-domain and anonymous limits
        as for any request (Section 4.10).
 
@@ -4351,11 +4332,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       the next client that syncs rotate the key (Section 7.9 step 4),
       so the revoked client cannot read what is stored after that. It
       can still read any copy of an older document it saved, and until
-
-Foss                    Expires 15 May 2027                    [Page 74]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       a client rotates the key it can read the stored one.
 
    *  *The home server can roll back.* It can answer with an older
@@ -4377,6 +4353,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    exactly a certified Signet client.
 
    The MLS layer decides cryptographic membership. Signet decides who is
+
+Foss                    Expires 15 May 2027                    [Page 74]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    allowed to be a member. A client joins a group, and applies a commit,
    only after it has checked every credential the welcome or commit
    carries against the owner's current contact view as recorded in the
@@ -4410,11 +4391,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A member that cannot parse a credential identity as the JSON object
    above, with string principal and clientId, MUST reject the welcome,
    commit or message that carries it.
-
-Foss                    Expires 15 May 2027                    [Page 75]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 8.3.  Key Packages
 
    Each reading client publishes MLS KeyPackages to its own home server
@@ -4436,6 +4412,10 @@ Experimental           Signet Protocol, Version 0          November 2026
    and one last-resort package and tops them up on every sync.
    To add another person's clients, a client claims packages through its
    own home server:
+
+Foss                    Expires 15 May 2027                    [Page 75]
+
+Experimental           Signet Protocol, Version 0          November 2026
 
       POST /v0/claim
       { "address": "bob@example.net",
@@ -4468,11 +4448,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    5.  silently omits client ids that are not active or have no package.
 
    Before using a claimed package, the claiming client MUST check that:
-
-Foss                    Expires 15 May 2027                    [Page 76]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    1.  the KeyPackage parses, is valid for MLS 1.0, and uses the cipher
        suite of Section 8.2;
 
@@ -4495,6 +4470,11 @@ Experimental           Signet Protocol, Version 0          November 2026
           "fromClient": "c_9f3kQm2vTq1xYb0aLcd8",
           "ts": "2026-11-11T09:31:00.000Z",
           "subject": "Board pack for Thursday",
+
+Foss                    Expires 15 May 2027                    [Page 76]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
           "text": "Draft attached. Does 10:00 work?",
           "intents": [ { "name": "schedule.propose", "args": {
             "slots": ["2026-11-19T10:00:00Z"] } } ],
@@ -4526,11 +4506,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | fromClient  | string          | yes      | The sending client.    |
    +-------------+-----------------+----------+------------------------+
    | ts          | string          | yes      | When it was written.   |
-
-Foss                    Expires 15 May 2027                    [Page 77]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +-------------+-----------------+----------+------------------------+
    | subject     | string          | yes      | Subject line.          |
    +-------------+-----------------+----------+------------------------+
@@ -4554,6 +4529,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    | profile     | object          | no       | label: a label the     |
    |             |                 |          | sending client chose   |
    |             |                 |          | to share with this     |
+
+Foss                    Expires 15 May 2027                    [Page 77]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    |             |                 |          | thread.                |
    +-------------+-----------------+----------+------------------------+
    | audience    | string          | no       | humans in a            |
@@ -4584,12 +4564,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    A receiver MUST NOT show html as it arrived. It first reduces it by
    the rules below, and shows only the result:
-
-
-Foss                    Expires 15 May 2027                    [Page 78]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    1.  Elements. Only these are kept: a, abbr, b, blockquote, br, code,
        dd, div, dl, dt, em, h1 to h6, hr, i, img, li, ol, p, pre, s,
        span, strong, sub, sup, table, tbody, td, tfoot, th, thead, tr,
@@ -4600,7 +4574,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    2.  Attributes. Only these are kept: href on a; src, alt, width and
        height on img; colspan and rowspan on td and th. In particular
        there is no style, class, id or event attribute.
-
    3.  Links. An href MUST name http, https or mailto, after any
        character references and case are resolved; otherwise it is
        removed. The receiver adds rel="noopener noreferrer", and SHOULD
@@ -4615,6 +4588,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    the html, because html can show a person something that text does
    not say, and the reverse. A client SHOULD compare text with the
    plain text of the reduced html and tell the person when they differ
+
+Foss                    Expires 15 May 2027                    [Page 78]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    by more than a third of their words in either direction. The
    reference client does so with the divergent flag on a message event.
 8.5.  Starting a Thread
@@ -4643,11 +4621,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        own account, submits the welcome to its own address. If there are
        other participants, submits the welcome to them, sealed with the
        request's reply token if one was given (Section 10.3).
-
-Foss                    Expires 15 May 2027                    [Page 79]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 8.6.  Welcomes
 
       {
@@ -4674,6 +4647,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    |            |          |          | (Section 11.4).                |
    +------------+----------+----------+--------------------------------+
    | linkedTo   | string   | no       | The ordinary thread a          |
+
+Foss                    Expires 15 May 2027                    [Page 79]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    |            |          |          | humans-only thread sits        |
    |            |          |          | beside.                        |
    +------------+----------+----------+--------------------------------+
@@ -4702,11 +4680,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
       { "thread": "t_4l5Rz2kqQm8x0aL2vTq1xQ",
         "mls": "b64u MLSMessage(PrivateMessage)" }
-
-Foss                    Expires 15 May 2027                    [Page 80]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    To send, a client builds and signs a message body (after checking its
    own authority for each intent, Section 9.4), encrypts the JSON as an
    MLS application message, and submits it with kind message to every
@@ -4717,7 +4690,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    1.  Ignores it unless it is a member of thread.
    2.  Decrypts it, obtaining the MLS sender's credential and leaf
        signature key.
-
    3.  Checks the sender against its owner's contact view as in Section
        8.6 step 3.
 
@@ -4730,9 +4702,13 @@ Experimental           Signet Protocol, Version 0          November 2026
        label, if any.
    6.  Applies the effects of session.end and handoff.human (Section
        12).
-
    A message that fails any check MUST NOT be shown as a message. The
    reference client reports an error event.
+
+Foss                    Expires 15 May 2027                    [Page 80]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
 8.8.  Membership Changes
 
    A client brings a thread in line with everyone's current contact
@@ -4760,11 +4736,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    from threads. A rekey by any member does. Clients SHOULD rekey
    threads when they learn that a participant's view has changed.
    A client receiving a commit:
-
-Foss                    Expires 15 May 2027                    [Page 81]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    1.  Ignores it unless it is a member of the thread.
 
    2.  Stages the commit without applying it, obtaining the sender, the
@@ -4792,6 +4763,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        SHA-256 hash of its MLSMessage bytes, compared as unsigned
        big-endian integers, wins. The hash is of the bytes as submitted,
        so every recipient computes the same value.
+
+Foss                    Expires 15 May 2027                    [Page 81]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    2.  A client keeps the group state of the epoch before the latest
        commit it applied, and the secrets needed to decrypt that
        epoch's messages, until it has held the later epoch for 5
@@ -4819,11 +4795,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    Welcomes.  A welcome that is sent with a commit carries two more
    fields: commit, the hex SHA-256 of that commit, and epoch, the epoch
    the commit makes. A client that receives two welcomes for one thread
-
-Foss                    Expires 15 May 2027                    [Page 82]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    within 5 minutes of its first, joins by the one at the later epoch
    or, at the same epoch, with the smaller commit hash. If that is the
    second, it goes back to before its join and takes it. A client that
@@ -4851,6 +4822,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        POST /v0/blobs (client-authenticated, body: raw bytes), which
        returns { "id": "blob_…", "url":
        "https://signet.example.com/v0/blobs/blob_…" }. A sender whose
+
+Foss                    Expires 15 May 2027                    [Page 82]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
        domain has several homes (Section 6.9) uploads it to every home
        it can reach.
 
@@ -4878,11 +4854,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    +---------+--------+----------+-------------------------------------+
    | iv      | string | yes      | The nonce (b64u).                   |
    +---------+--------+----------+-------------------------------------+
-
-Foss                    Expires 15 May 2027                    [Page 83]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    | digest  | string | yes      | SHA-256 of the ciphertext, in       |
    |         |        |          | sha256: form.                       |
    +---------+--------+----------+-------------------------------------+
@@ -4908,6 +4879,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    MLS core is functional: every call takes the serialized key store and
    returns a new one, so a failed call or a previewed commit leaves the
    stored state unchanged.
+
+Foss                    Expires 15 May 2027                    [Page 83]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
 8.11.  Open Issues
 
    *  *Commit ordering.* MLS needs the delivery service to order commits
@@ -4936,11 +4912,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       Section 8.9 lets the uploader delete it and requires expiry, but
       a copy already downloaded cannot be recalled, and the key is in
       the message anyway.
-
-Foss                    Expires 15 May 2027                    [Page 84]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 9.  Intents and Grants
 9.1.  Overview
 
@@ -4967,6 +4938,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    +-------+--------+----------+---------------------------------------+
    | args  | object | yes      | Arguments. A missing args is treated  |
    |       |        |          | as {}.                                |
+
+Foss                    Expires 15 May 2027                    [Page 84]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    +-------+--------+----------+---------------------------------------+
 
    schedule.propose@1 and schedule.propose name the same intent. Only
@@ -4995,11 +4971,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | schedule.confirm | slot (string)  | location       | Confirms a   |
    |                  |                | (string)       | time.        |
    +------------------+----------------+----------------+--------------+
-
-Foss                    Expires 15 May 2027                    [Page 85]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    | file.request     | description    | deadline       | Asks for a   |
    |                  | (string)       | (string)       | document.    |
    +------------------+----------------+----------------+--------------+
@@ -5026,6 +4997,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    +------------------+----------------+----------------+--------------+
    | session.offer    | protocol (MUST | cardHash       | Offers a     |
    |                  | be a2a), url,  | (string)       | live session |
+
+Foss                    Expires 15 May 2027                    [Page 85]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    |                  | sessionId,     |                | (Section     |
    |                  | expires        |                | 12.2).       |
    |                  | (strings)      |                |              |
@@ -5054,11 +5030,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    anything: one asks to be paid and the other reports a payment. They
    therefore have no _committed amount_ and are exempt from the amount
    limits in Sections 9.4 and 9.5. Every other intent with a numeric
-
-Foss                    Expires 15 May 2027                    [Page 86]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    args.amountUsd commits that amount. A sender still needs the
    intent:pay.* scope, and a receiver still requires the sending agent
    to be the intake for the intent or to hold a grant.
@@ -5085,6 +5056,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    |               | (audience hash), reason |                         |
    |               | (string)                |                         |
    +---------------+-------------------------+-------------------------+
+
+Foss                    Expires 15 May 2027                    [Page 86]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    | info.approval | thread, requestId,      | An agent asking its own |
    |               | draft, audienceHash     | owner's devices to      |
    |               | (strings), audience     | decide. Sent only       |
@@ -5113,11 +5089,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    *  the audience hash: the SHA-256 of the canonical JSON of the sorted
       client ids.
-
-Foss                    Expires 15 May 2027                    [Page 87]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    Its owner's rules, which are local and private, then decide:
    1.  *Answer.* The info.answer MUST carry approvedFor, the audience
        hash the decision was made for, and the client MUST NOT send it
@@ -5130,7 +5101,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        MUST NOT go anywhere else.
    Only a device client may decide on a card. It can do one of four
    things:
-
    *  Release to the thread. The client MUST recompute the audience hash
       and refuse to send if it differs from the card's, telling the
       person who joined; the person must approve again.
@@ -5145,6 +5115,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    info.request and info.answer commit nobody, so a receiver accepts
    them from any agent in the thread without a grant (Section 9.5); the
    sender still needs the intent:info.* scope. Every request, card and
+
+Foss                    Expires 15 May 2027                    [Page 87]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    answer is a signed message, so who disclosed what, to which clients,
    and on whose approval can be shown later, and an escrow client in the
    thread keeps that record.
@@ -5171,11 +5146,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 9.5.  Receiver-Side Authority
 
    A receiver checks each intent in a request or message from sender
-
-Foss                    Expires 15 May 2027                    [Page 88]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    client S of principal P, with grants G presented alongside it:
    1.  Validate the intent (Sections 9.2 and 9.3).
    2.  If S is a device in P's view, or P is the receiver's own address,
@@ -5203,6 +5173,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    A client's own agents are trusted by its own clients without grants
    (step 2), because the owner already limits them with scopes.
+
+Foss                    Expires 15 May 2027                    [Page 88]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
 9.6.  Grants
 
    A grant gives one agent authority to send certain intents to one
@@ -5230,11 +5205,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | type         | string   | yes      | MUST be grant.               |
    +--------------+----------+----------+------------------------------+
    | id           | string   | yes      | Random identifier, used for  |
-
-Foss                    Expires 15 May 2027                    [Page 89]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    |              |          |          | revocation.                  |
    +--------------+----------+----------+------------------------------+
    | principal    | string   | yes      | The grantor.                 |
@@ -5262,6 +5232,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    The holder of the identity key issues grants and gives them to the
    agent. The agent MUST keep only grants whose agent is its own client
+
+Foss                    Expires 15 May 2027                    [Page 89]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    id and whose principal is its own address. It SHOULD include in a
    request the grants that name the recipient, and in a message the
    unexpired grants that name a thread participant.
@@ -5289,11 +5264,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 9.6.3.  Revoking a Grant
 
    The owner revokes a grant by appending a revoke-grant entry to its
-
-Foss                    Expires 15 May 2027                    [Page 90]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    account log and publishing (Section 3.10). The id then appears in the
    contact view's revokedGrants. A receiver sees the revocation only
    through the contact view, so a receiver without the view cannot see
@@ -5321,6 +5291,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    | amountUsd above the grant's | Receiver | Limit error; the item is |
    | commit_usd, or above 0 from |          | rejected.                |
    | an intake                   |          |                          |
+
+Foss                    Expires 15 May 2027                    [Page 90]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    +-----------------------------+----------+--------------------------+
 
 9.8.  Open Issues
@@ -5348,11 +5323,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    |           | by           |                        | visible to    |
    |           |              |                        | recipient's   |
    |           |              |                        | server        |
-
-Foss                    Expires 15 May 2027                    [Page 91]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +===========+==============+========================+===============+
    | Signed    | The sending  | POST /v0/deliver       | Yes           |
    |           | domain's key |                        |               |
@@ -5380,6 +5350,11 @@ client          home server       relay           gateway and server
   | delivery token  |               |                 |
   |---------------->|               |                 |
   |                 | encapsulate   |                 |
+
+Foss                    Expires 15 May 2027                    [Page 91]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
   |                 | to example.net|                 |
   |                 | OHTTP key     |                 |
   |                 |-------------->|                 |
@@ -5407,11 +5382,6 @@ client          home server       relay           gateway and server
         "to": ["bob@example.net"],
         "kind": "message",
         "payload": { "thread": "t_…", "mls": "…" },
-
-Foss                    Expires 15 May 2027                    [Page 92]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
         "token": "b64u delivery token"
       }
    +================+==========+==========+============================+
@@ -5438,8 +5408,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                |          |          | anonymous. Only for        |
    |                |          |          | request.                   |
    +----------------+----------+----------+----------------------------+
-
    The home server MUST authenticate the client (Section 3.11) and MUST
+
+Foss                    Expires 15 May 2027                    [Page 92]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    refuse with 403 a client whose scopes do not cover send, and with 400
    an empty to, an unknown kind, a token on a request, or an
    anonymousToken on anything but a request.
@@ -5466,11 +5440,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    domain are delivered locally (Section 10.2.2), using the anonymous
    rules for an anonymous request. Others are relayed (Section 10.6). It
    returns:
-
-Foss                    Expires 15 May 2027                    [Page 93]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       { "id": "i_…", "unknown": [], "rejected": [], "queued": [] }
    unknown lists addresses that are not enrolled. rejected lists
    addresses refused for limits or unknown tokens. queued lists
@@ -5485,7 +5454,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 10.2.2.  Local Delivery
 
    For each delivery:
-
    1.  Refuse with 400 an unknown kind, a token on a request, or a
        delivery with neither from nor token.
    2.  For each address in to: if it is not on this domain or not
@@ -5498,6 +5466,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        this recipient (Section 4.10) and list the address as rejected if
        either is exceeded. Otherwise store the item with from set to the
        sender.
+
+Foss                    Expires 15 May 2027                    [Page 93]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
 10.3.  Delivery Tokens
 
 10.3.1.  Tokens
@@ -5524,11 +5497,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       POST /v0/delivery-tokens        (client-authenticated)
       { "add": ["sha256:…"], "remove": ["sha256:…"] }
       → { "ok": true, "released": 2 }
-
-Foss                    Expires 15 May 2027                    [Page 94]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    Each client registers the token hash for its own address after
    creating or joining a thread, after each commit it makes or applies
    (for the new epoch), and before sending a request (for the reply
@@ -5558,6 +5526,10 @@ Experimental           Signet Protocol, Version 0          November 2026
    (ohttp.gateway, ohttp.keys) and serves the key configuration at GET
    /.well-known/ohttp-gateway (Content-Type: application/ohttp-keys).
 
+Foss                    Expires 15 May 2027                    [Page 94]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    The key configuration is one entry of the application/ohttp-keys
    format (Section 3 of [RFC9458]), with a 2-byte length prefix, and in
    the policy it is that byte string in b64u. Version 0 uses:
@@ -5582,11 +5554,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        (Section 10.6.2); any other inner request gets an inner 403
        response;
    4.  returns the inner JSON response, encapsulated, with an outer 200.
-
-Foss                    Expires 15 May 2027                    [Page 95]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    The gateway never runs a client-authenticated route, and runs a
    domain-authenticated one only for cover.
 
@@ -5615,9 +5582,12 @@ Experimental           Signet Protocol, Version 0          November 2026
    does so before it resolves a policy or holds a request for batching
    (Section 10.6.1), on the address that connected to it, which is the
    sending home server:
-
    1.  Each source has a budget of requests, refilled at a steady rate
        up to a burst, for everything it sends.
+
+Foss                    Expires 15 May 2027                    [Page 95]
+
+Experimental           Signet Protocol, Version 0          November 2026
 
    2.  Each source also has a budget for each domain it sends to, so
        that a source cannot spend its whole budget on one gateway.
@@ -5640,11 +5610,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    domain, but not the content. The gateway learns the content but sees
    only the relay's address. This holds only if relay and gateway do not
    collude.
-
-Foss                    Expires 15 May 2027                    [Page 96]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 10.4.3.  Use by Home Servers
 
    A home server configured with a relay sends every sealed and
@@ -5677,6 +5642,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    1.  The client reads the recipient domain's policy. It MUST have
        privacyPass. The reference client sends anonymously by default
        when it does.
+
+Foss                    Expires 15 May 2027                    [Page 96]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    2.  The client fetches its own home server's issuer: GET /v0/issuer
        (client-authenticated) returns {"name", "publicKey"}, where
        publicKey is a DER SubjectPublicKeyInfo in b64u. The home server
@@ -5699,11 +5669,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        before using it.
    The issuer never sees the token. The attester never sees the token
    either: it sees only the blinded message. The issuer also serves its
-
-Foss                    Expires 15 May 2027                    [Page 97]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    public key at GET /v0/issuer-key.
 10.5.3.  Redeeming a Token
 
@@ -5719,7 +5684,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        anonymousToken;
 
    2.  refuses with 403 if it accepts no issuer;
-
    3.  verifies the token: type 0x0002, a token_key_id matching a
        trusted issuer key, a challenge digest equal to SHA-256 of the
        challenge for its own domain, and a valid signature; refuses with
@@ -5737,6 +5701,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    twice.
    The recipient's server learns only that a rate-limited Signet user
    sent the request. The sender is named only inside the sealed copies,
+
+Foss                    Expires 15 May 2027                    [Page 97]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    which the recipient's clients verify (Section 7.5).
 10.6.  Relaying and Retries
 
@@ -5758,11 +5727,6 @@ Experimental           Signet Protocol, Version 0          November 2026
         "from": "postmaster@example.com", "payload": { "id": "i_…",
         "to": ["bob@example.net"],
         "reason": "delivery to example.net failed: 404 …" } }
-
-Foss                    Expires 15 May 2027                    [Page 98]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 10.6.1.  Batching
 
    A server that sends deliveries to other servers for several senders
@@ -5797,6 +5761,10 @@ Experimental           Signet Protocol, Version 0          November 2026
    grouping by the server that sent each request, so that the relay's
    view of when one home sent to another is also blurred.
 
+Foss                    Expires 15 May 2027                    [Page 98]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    Batching hides which sender's delivery is which only among the
    senders who had one in the window. A server with one active user
    gains nothing, and a quiet window gains little. No cover traffic is
@@ -5816,11 +5784,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    sends none, and nothing else in this document depends on it.
 
    Cover is for the links between servers. It does not hide anything
-
-Foss                    Expires 15 May 2027                    [Page 99]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    from the sender's own home, and it does not hide from the
    recipient's home which deliveries it receives are real.
 
@@ -5837,7 +5800,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    divided by w an hour, and if that is more than perHour it does not
    cover the domain. Neither side's list is hidden from a relay, which
    sees the pair exchanging deliveries in every window.
-
    Sending.  A server that sends cover has batching (Section 10.6.1)
    switched on, which cover requires, a set of covered domains, and a
    rate k, the number of deliveries per window to each, 1 unless set
@@ -5856,6 +5818,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    server limits the backlog: if the deliveries waiting for a domain
    number more than 100, it refuses new submissions for that domain
    with 503 and a Retry-After header (Section 10.2). A real delivery
+
+Foss                    Expires 15 May 2027                    [Page 99]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    that failed (Section 10.6) re-enters the backlog and is not sent
    outside a window. A server sends cover for as long as it runs,
    including when no user is active. It sends cover to a domain only
@@ -5874,12 +5841,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    Flooding.  A gateway takes cover from nobody it has not named, and
    spends little on anyone:
-
-
-Foss                    Expires 15 May 2027                   [Page 100]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    1.  It looks at the signet-domain header first. If that is not one
        of its partners it answers 403 and does nothing more: it does
        not fetch the sender's policy, and does not check a signature.
@@ -5896,7 +5857,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    passes it before it can read the request, whatever the request is;
    limiting that is the relay's task, and a relay SHOULD limit what it
    forwards for each source (Section 10.4.2).
-
    Cells.  A request to a covered domain, cover or real, is made so that
    the whole of it as the relay carries it, path and headers as well as
    body, is a multiple of 32768 bytes in place of the 1024 of Section
@@ -5917,6 +5877,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    Cost.  With w of 2 seconds and k of 1, a home sends 43200 deliveries
    a day to each covered domain, about 1.4 GB a day in each direction
    at one cell each. A real delivery costs what cover costs, so a busy
+
+Foss                    Expires 15 May 2027                   [Page 100]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    home pays no more than an idle one.
 10.7.  Mailbox
 
@@ -5934,11 +5899,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | kind       | string  | yes      | request, welcome, commit,       |
    |            |         |          | message, legacy, bounce or      |
    |            |         |          | receipt.                        |
-
-Foss                    Expires 15 May 2027                   [Page 101]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +------------+---------+----------+---------------------------------+
    | from       | string  | yes      | The sender, or empty for sealed |
    |            |         |          | and anonymous deliveries.       |
@@ -5955,7 +5915,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    keeps its own cursor and skips items it cannot open or that are not
    for it. A client SHOULD skip items whose id matches a delivery it
    submitted itself.
-
    A client tells the server how far it has read with:
       POST /v0/mailbox/ack   { "through": 42, "epoch": "e_…" }
         (client-authenticated)  → { "through": 42 }
@@ -5977,6 +5936,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    acknowledgements are part of the replicated state (Section 6.8.5).
    In a domain with several homes, each home keeps its own.
    epoch names the mailbox store. It is made when the store is, and
+
+Foss                    Expires 15 May 2027                   [Page 101]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    changes if the store is lost and started over, so seq values restart
    from 1. A client that knows an epoch sends it. If it differs from the
    server's, the server ignores after and answers from the start, and
@@ -5993,11 +5957,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       message from a short one. Section 10.6.1 mixes deliveries across
       the senders of one server, but sends no cover traffic, so a
       server with few active users mixes few. The random delay of
-
-Foss                    Expires 15 May 2027                   [Page 102]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       Section 7.3 applies only to deliveries nobody asked for just now,
       so when nothing is batched the moment a person sends is still the
       moment the delivery leaves (Section 15).
@@ -6015,7 +5974,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       poll; or a delivery larger than a cell. A domain that is not in
       the covered set is not covered, and the thread id of each
       delivery still links a thread's traffic.
-
    *  *Mailbox retention.* Section 10.7 lets a server delete items that
       every active reading client has acknowledged, and requires it to
       delete them after the retention period. A client that is offline
@@ -6037,6 +5995,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 11.1.  Principle
 
    A sender can mark a request, a thread message or a plain email as
+
+Foss                    Expires 15 May 2027                   [Page 102]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    humans-only, for example a password reset or a sign-in code, to ask
    that the recipient's agents not read it. *The sender only asks; the
    recipient decides.* The recipient's signed audience policy says which
@@ -6052,11 +6015,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A sender marks a request humans-only by setting audience to humans in
    the request body (Section 7.2) and sealing it to the card's humanKeys
    instead of requestKeys (Section 7.3). This applies even when the
-
-Foss                    Expires 15 May 2027                   [Page 103]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    recipient has an exclusive intake: a humans-only request bypasses the
    intake unless the owner has opted the intake agent in.
    A recipient that accepts a humans-only request MUST start a
@@ -6096,6 +6054,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    2.  Every message sent in a humans-only thread carries audience:
        "humans".
    3.  A client MUST NOT start a humans-only thread unless it is itself
+
+Foss                    Expires 15 May 2027                   [Page 103]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
        a humansOnly member of its own view. An agent that is not opted
        in cannot open one.
 
@@ -6109,11 +6072,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        humansOnly and adds members who now are (Section 8.8).
 
    Clients SHOULD show the two linked threads together.
-
-Foss                    Expires 15 May 2027                   [Page 104]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 11.5.  Escrow
 
    An organisation can enroll one or more org-escrow clients for an
@@ -6155,6 +6113,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    In Gmail mode (Section 13.6) nothing can be sealed, because the
    provider holds the plaintext. A client scanning Gmail MUST apply the
    policy itself: it MUST skip humans-only messages unless it is a
+
+Foss                    Expires 15 May 2027                   [Page 104]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    humansOnly member of its own view (or, if it is not in the view,
    unless it is a device).
 
@@ -6168,11 +6131,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       carries a header any hop can add or remove. Removing it exposes a
       humans-only email to agents; adding it hides an ordinary email
       from them.
-
-Foss                    Expires 15 May 2027                   [Page 105]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    *  *Gmail mode relies on the client.* In Gmail mode the policy is
       applied by each client, not by encryption. A client that ignores
       it can read humans-only mail.
@@ -6214,6 +6172,11 @@ Experimental           Signet Protocol, Version 0          November 2026
           "url": "https://agent.example.com",
           "sessionId": "s_Vb2m0aL2vTq1xYb0aLcd",
           "expires": "2026-11-11T10:00:00.000Z",
+
+Foss                    Expires 15 May 2027                   [Page 105]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
           "cardHash": "sha256:…"
         }
       }
@@ -6226,11 +6189,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    +-----------+--------+----------+-----------------------------------+
    | sessionId | string | yes      | s_ followed by 12 random bytes in |
    |           |        |          | b64u.                             |
-
-Foss                    Expires 15 May 2027                   [Page 106]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    +-----------+--------+----------+-----------------------------------+
    | expires   | string | yes      | When the offer and session end.   |
    |           |        |          | The reference default is 30       |
@@ -6250,7 +6208,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 12.3.  Session Token
 
    Both sides derive the bearer token from the thread's current epoch:
-
       liveToken = b64u(MLS-Exporter("signet live v0 " || sessionId, "",
         32))
 
@@ -6275,6 +6232,10 @@ Experimental           Signet Protocol, Version 0          November 2026
       }
    For POST /, the gateway reads at most 1,000,000 bytes and then:
 
+Foss                    Expires 15 May 2027                   [Page 106]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    1.  Takes the bearer token from the Authorization header and the
        session id from params.message.metadata.sessionId.
 
@@ -6285,11 +6246,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        comparison. On failure it answers HTTP 401 with JSON-RPC error
        -32001 ("not a current member of this session").
    3.  Accepts only the method message/send. Any other method gets
-
-Foss                    Expires 15 May 2027                   [Page 107]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
        JSON-RPC error -32601.
 
    4.  Passes the concatenated text parts of the message to the agent
@@ -6333,6 +6289,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    A receiver that holds a handoff for an account MUST NOT show as a
    message, and MUST report as an error, a message in the thread from
    an agent or tool client of that account, other than handoff.human.
+
+Foss                    Expires 15 May 2027                   [Page 107]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    It identifies the sender's kind from the sender's certificate in the
    owner's contact view (Section 8.6 step 3).
 
@@ -6344,11 +6305,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       12.4, step 2);
 
    *  the other side's agents are not held.
-
-Foss                    Expires 15 May 2027                   [Page 108]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    The handoff ends when one of the account's devices sends a message in
    the thread that is not itself a handoff. Every client that receives
    such a message from a device of the account the thread was handed to
@@ -6392,6 +6348,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 13.2.1.  Routes
       POST /v0/legacy/send          (client-authenticated)
       {
+
+Foss                    Expires 15 May 2027                   [Page 108]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
         "to": ["dana@example.org"],
         "subject": "Board pack",
         "text": "Attached.",
@@ -6403,11 +6364,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       → { "messageId": "<…@example.com>" }
 
    The home server MUST refuse with 403 a client without send, with 501
-
-Foss                    Expires 15 May 2027                   [Page 109]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    if it does not send plain email, and with 404 if the sender is not
    enrolled. It sends the message from the client's address with a
    Signet header field (Section 13.2.2) and, if humansOnly is true,
@@ -6451,6 +6407,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    | nonce  | for attestation | n_ followed by 12 random bytes in      |
    |        |                 | b64u.                                  |
    +--------+-----------------+----------------------------------------+
+
+Foss                    Expires 15 May 2027                   [Page 109]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    | bh     | for attestation | sha256 of the text part, as below.     |
    +--------+-----------------+----------------------------------------+
    | hh     | with html       | sha256 of the html part, as below.     |
@@ -6462,11 +6423,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    | sig    | for attestation | The domain key's signature over the    |
    |        |                 | attestation payload below.             |
    +--------+-----------------+----------------------------------------+
-
-Foss                    Expires 15 May 2027                   [Page 110]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    The attestation payload is:
 
       {
@@ -6510,6 +6466,11 @@ Experimental           Signet Protocol, Version 0          November 2026
        passes.
 
    4.  For each recipient, it MUST seal the raw message, as received, to
+
+Foss                    Expires 15 May 2027                   [Page 110]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
        that recipient's legacy readers (Section 11.6) with HPKE (the
        suite of Section 7.3), info = signet0 legacy  followed by the
        recipient's address.
@@ -6519,12 +6480,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    6.  If sealing or storing fails, it answers 451.
    The reference server limits messages to 40 MiB.
-
-
-Foss                    Expires 15 May 2027                   [Page 111]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       {
         "envelopeFrom": "dana@example.org",
         "auth": { "spf": "pass", "dkim": "pass", "dmarc": "pass" },
@@ -6565,12 +6520,16 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    3.  Look up A (Section 5.8). If the lookup fails, the result is not
        on Signet and not authenticated.
-
    4.  onSignet is true if A is enrolled and sha256 of its identity key
        equals fp.
    5.  authenticated is true if onSignet is true, F's domain has a
        Signet policy, and the attestation verifies with that domain's
        key over F, T, S, the text and html hashes the recipient
+
+Foss                    Expires 15 May 2027                   [Page 111]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
        computes (Section 13.2.2), the audience the recipient sees in
        Signet-Audience, and
        the header's fp, addr, ts and nonce, with ts no more than 5
@@ -6579,11 +6538,6 @@ Experimental           Signet Protocol, Version 0          November 2026
        an html part and no matching hh, is not authenticated.
    The attestation MUST come from F's own domain: nobody else can vouch
    for mail from that address.
-
-Foss                    Expires 15 May 2027                   [Page 112]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    Clients MUST report onSignet and authenticated separately. onSignet
    says only that the address is enrolled with that key; anyone can
    paste a fingerprint. Only authenticated says something about this
@@ -6630,6 +6584,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    *  *Header replay within an hour.* The attestation covers From, To,
       Subject, the body hash and the audience, and is valid for one
+
+Foss                    Expires 15 May 2027                   [Page 112]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       hour. A recipient that does not track nonces can still be shown
       the same message twice in that time, and a sender can reuse a
       header on a message it sends again unchanged.
@@ -6638,11 +6597,6 @@ Experimental           Signet Protocol, Version 0          November 2026
       that adds a footer, or a gateway that rewrites links or adds a
       tracking image, changes them, and the message then fails to
       authenticate. The recipient sees an unauthenticated message, not
-
-Foss                    Expires 15 May 2027                   [Page 113]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       a forged one.
 
    *  *Upgrading conversations.* Version 0 detects Signet senders in
@@ -6689,6 +6643,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    correspondents who check the log refuse the entry (Section 5.8). Once
    logged, correspondents who pinned the old key refuse the new one
    (Section 3.8), and the owner's monitoring reports it (Section 5.9). A
+
+Foss                    Expires 15 May 2027                   [Page 113]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    rebinding is therefore not silent. It can still succeed against
    correspondents who look the address up for the first time.
 14.3.  Trust on First Use
@@ -6697,11 +6656,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    A domain that rebinds an address before a correspondent's first
    lookup is not detected by that correspondent. The owner's monitoring
    detects it. Clients SHOULD let users compare identity-key
-
-Foss                    Expires 15 May 2027                   [Page 114]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    fingerprints out of band for high-value contacts.
 
    A domain's own key is checked the first time too: a client with no
@@ -6741,7 +6695,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    After a recovery, existing clients remain certified. The owner SHOULD
    revoke any client it did not enroll, then rekey its threads.
-
 14.5.  Client Compromise and Revocation
 
    A compromised client can do whatever its scopes allow until it is
@@ -6749,18 +6702,17 @@ Experimental           Signet Protocol, Version 0          November 2026
    (Section 3.11), new requests and new threads; in an existing thread,
    only after a member rekeys it (Section 8.8). Until then the revoked
    client remains an MLS member and can read new messages.
+
+Foss                    Expires 15 May 2027                   [Page 114]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    Clients SHOULD rekey every thread an account shares as soon as they
    see a client of a participant revoked or expired. Certificates expire
    (Section 3.4.1), which bounds how long a forgotten client stays
    usable. A revoked client also keeps the contacts key it held until
    the next client to sync makes a new one (Section 7.9), so it can
    read the account's contacts as they were until then.
-
-
-Foss                    Expires 15 May 2027                   [Page 115]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 14.6.  Transparency Log
 
    The log gives detection, not prevention:
@@ -6809,17 +6761,17 @@ Experimental           Signet Protocol, Version 0          November 2026
       (Section 3.9.1).
    *  A requester proof (Section 4.7) is valid for 5 minutes and for
       one target. It may be shown again in that time, to the same
+
+Foss                    Expires 15 May 2027                   [Page 115]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       effect.
    *  A plain-email attestation is valid for 1 hour and its nonce is not
       tracked, but it covers the body, the html and the audience
       (Sections 13.2.2 and 13.9).
    *  Requests carry an id and ts. A recipient's home ignores a delivery
       whose id is already in the mailbox (Section 6.9.5). One that has
-
-Foss                    Expires 15 May 2027                   [Page 116]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       since been deleted (Section 10.7) can be stored again, and a
       client skips the ids it has already processed. The per-sender
       daily limit bounds how many a replaying server can deliver.
@@ -6868,33 +6820,20 @@ Experimental           Signet Protocol, Version 0          November 2026
       tokens to fill a recipient's parking space (Section 10.3.3).
       Legitimate early deliveries are then rejected for up to 24 hours.
       Because a rejection is reported in the delivery result rather than
+
+Foss                    Expires 15 May 2027                   [Page 116]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       as an HTTP error, the sending server does not retry.
    *  An attacker who sends garbage through an Oblivious HTTP relay
       costs the gateway a decapsulation each time. A relay that limits
       what it forwards for each source (Section 10.4.2) bounds that, and
       a gateway gives each cover partner an hourly budget (Section
       10.6.2). The reference relay limits nothing unless it is told to.
-
-Foss                    Expires 15 May 2027                   [Page 117]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    *  An attacker can claim a client's one-time key packages up to the
       per-requester and per-domain limits. The last-resort package keeps
       the client reachable, at the cost of reusing its init key.
-14.12.  Implementation Status
-
-   The MLS and VRF code in signet-mls (about 750 lines of Rust on top of
-   OpenMLS and curve25519-dalek) and the rest of the reference code have
-   not been audited. The VRF is checked against the [RFC9381] test
-   vectors. Implementers SHOULD NOT rely on the reference code for
-   protection of real data until it has been reviewed. The post-quantum
-   parts are newer still: the reference code uses ML-DSA-44 and X-Wing
-   from JavaScript and Rust libraries that implement the standards and
-   drafts of Section 3.2.1, the MLS cipher suite and the X-Wing
-   construction are Internet-Drafts whose code points may change, and
-   neither the libraries nor the hybrid constructions here have been
-   reviewed.
 15.  Privacy Considerations
 
    What a user's own home server learns is not reduced by anything in
@@ -6933,11 +6872,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    |                      | token, size, timing. | OHTTP is used.      |
    +----------------------+----------------------+---------------------+
    | Recipient's home     | Recipient, size,     | Sender; which       |
-
-Foss                    Expires 15 May 2027                   [Page 118]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    | server, anonymous    | timing, that a       | server sent it, if  |
    | request              | rate-limited Signet  | OHTTP is used.      |
    |                      | user sent it.        |                     |
@@ -6945,6 +6879,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    | Remote home server,  | Requesting domain, a | Requesting client's |
    | lookup or claim      | hash of the          | network address.    |
    |                      | requesting user, the |                     |
+
+Foss                    Expires 15 May 2027                   [Page 117]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    |                      | address looked up;   |                     |
    |                      | for contact level,   |                     |
    |                      | the requester's      |                     |
@@ -6992,11 +6931,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    The public card lists one request key per admitting client and one
    human key per client that reads humans-only mail. A stranger can
    therefore count an account's devices (plus opted-in agents and
-
-Foss                    Expires 15 May 2027                   [Page 119]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    escrow) from humanKeys, and can see when that number changes. The
    card also publishes the key chain, including the public recovery key.
 15.4.  Requester Hashes
@@ -7004,6 +6938,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    Requester hashes are unkeyed hashes of addresses (Section 4.7).
    Anyone who can guess an address can compute its hash. Remote servers
    and the log can link a user's lookups across time and, by guessing,
+
+Foss                    Expires 15 May 2027                   [Page 118]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    identify the user.
 15.5.  Metadata That Still Shows
 
@@ -7049,11 +6988,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    account's clients share them without it reading them (Section 7.9).
    Client labels never appear in the directory. A label reaches a
    thread only if a client chooses to share it (Section 8.4).
-
-Foss                    Expires 15 May 2027                   [Page 120]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
 15.7.  Escrow
 
    An escrow client receives everything, including humans-only mail.
@@ -7063,6 +6997,11 @@ Experimental           Signet Protocol, Version 0          November 2026
 15.8.  Retention
 
    A server MAY delete mailbox items once every reading client has
+
+Foss                    Expires 15 May 2027                   [Page 119]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
    acknowledged them, and MUST delete them after the retention period
    (Section 10.7). It MUST delete attachments at most 30 days after
    upload (Section 8.9), expire parked items, and keep rate-limit
@@ -7108,11 +7047,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 16.4.  Signet Intent Names
 
    A future registry would hold core intent names (Section 9.3), with
-
-Foss                    Expires 15 May 2027                   [Page 121]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
    their major version, required and optional arguments, and reference.
    Names with at least three dot-separated labels are reserved for
    reverse-DNS extensions and would not be registered.
@@ -7122,6 +7056,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    for them:
    *  MLS version 1.0 [RFC9420]; no new MLS extension,
       credential or proposal types. The exporter labels signet delivery
+
+Foss                    Expires 15 May 2027                   [Page 120]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       v0 and signet live v0 <sessionId> are application labels, which
       MLS does not register.
 
@@ -7167,11 +7106,6 @@ Experimental           Signet Protocol, Version 0          November 2026
    *  [RFC7748] "Elliptic Curves for Security"
       <https://www.rfc-editor.org/rfc/rfc7748>, RFC 7748, January 2016.
    *  [RFC8032] "Edwards-Curve Digital Signature Algorithm (EdDSA)"
-
-Foss                    Expires 15 May 2027                   [Page 122]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       <https://www.rfc-editor.org/rfc/rfc8032>, RFC 8032, January 2017.
 
    *  [RFC8174] "Ambiguity of Uppercase vs Lowercase in RFC 2119 Key
@@ -7180,6 +7114,11 @@ Experimental           Signet Protocol, Version 0          November 2026
    *  [RFC8461] "SMTP MTA Strict Transport Security (MTA-STS)"
       <https://www.rfc-editor.org/rfc/rfc8461>, RFC 8461, September
       2018.
+
+
+Foss                    Expires 15 May 2027                   [Page 121]
+
+Experimental           Signet Protocol, Version 0          November 2026
 
    *  [RFC8785] "JSON Canonicalization Scheme (JCS)"
       <https://www.rfc-editor.org/rfc/rfc8785>, RFC 8785, June 2020.
@@ -7226,11 +7165,6 @@ Experimental           Signet Protocol, Version 0          November 2026
 
    *  [RAFT] Ongaro, D. and J. Ousterhout, "In Search of an
       Understandable Consensus Algorithm", USENIX Annual Technical
-
-Foss                    Expires 15 May 2027                   [Page 123]
-
-Experimental           Signet Protocol, Version 0          November 2026
-
       Conference, June 2014.
 
    *  [RFC3864] "Registration Procedures for Message Header Fields"
@@ -7240,6 +7174,11 @@ Experimental           Signet Protocol, Version 0          November 2026
       <https://www.rfc-editor.org/rfc/rfc6376>, RFC 6376, September
       2011.
    *  [RFC7208] "Sender Policy Framework (SPF) for Authorizing Use of
+
+Foss                    Expires 15 May 2027                   [Page 122]
+
+Experimental           Signet Protocol, Version 0          November 2026
+
       Domains in Email, Version 1"
       <https://www.rfc-editor.org/rfc/rfc7208>, RFC 7208, April 2014.
    *  [RFC7489] "Domain-based Message Authentication, Reporting, and
@@ -7262,11 +7201,10 @@ Experimental           Signet Protocol, Version 0          November 2026
    *  [UTS39] "Unicode Security Mechanisms"
       <https://www.unicode.org/reports/tr39/>, Unicode Technical
       Standard #39.
-
 Author's Address
 
    Jerzy Foss
    Context Systems
    Email: jerzy@contextsystems.com
 
-Foss                    Expires 15 May 2027                   [Page 124]
+Foss                    Expires 15 May 2027                   [Page 123]

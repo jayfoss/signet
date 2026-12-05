@@ -27,7 +27,3 @@ pnpm build:mls    # cargo build --release, then copies the library to signet_mls
 ```
 
 @signet/lib loads `packages/mls/signet_mls.node`, or the path in `SIGNET_MLS_ADDON`. Bundled apps must ship the `.node` file and set that variable.
-
-## Audit status
-
-OpenMLS is the most widely deployed open-source Rust MLS implementation, but check its current audit status before relying on it. This crate's own code, roughly 400 lines, hasn't been reviewed.

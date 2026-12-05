@@ -113,7 +113,7 @@ A thread can move to a live A2A session (Agent2Agent JSON-RPC) when two agents n
 
 - Where this code falls short of the spec, it's listed in [ERRATA.md](ERRATA.md).
 - MLS needs the native addon: run `pnpm build:mls` once (Rust toolchain required).
-- The transparency log is trusted for "latest leaf" answers, and one operator is not enough for production. Signet's own code hasn't been audited.
+- The transparency log is trusted for "latest leaf" answers, and one operator is not enough for production.
 
 ## Tests
 

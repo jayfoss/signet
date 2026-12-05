@@ -6,6 +6,7 @@ import {
   SignetClient,
   StaticResolver,
   clientAuthHeaders,
+  domainKeyPin,
   encodeKeyConfig,
   generateGatewayKey,
   generateSigningKey,
@@ -51,7 +52,7 @@ async function until(condition: () => boolean, ms = 8000): Promise<void> {
 async function world() {
   const urls = new Map<string, string | string[]>();
   const owner = generateSigningKey();
-  const resolver = new StaticResolver(urls, fetch, new Map([[DOMAIN, owner.publicKey]]));
+  const resolver = new StaticResolver(urls, fetch, new Map([[DOMAIN, domainKeyPin(owner.publicKey)]]));
   const logServer = new TransparencyLogServer(generateSigningKey(), resolver);
   await logServer.listen();
   const log = { url: logServer.url, key: logServer.publicKey };
@@ -257,9 +258,9 @@ describe('a domain run by three operators who share nothing', () => {
   it('tells the client when one operator says it took mail but kept nothing', async () => {
     w.dropping.add(w.homeUrls[1]);
     await w.clients.jerzy.sendRequest(`alice@${DOMAIN}`, { subject: 'Dropped', intent: { name: 'schedule.propose', args: { durationMin: 30 } } });
-    const watching = w.make(w.aliceKeys, { homeGraceMs: 50, snapshot: w.clients.alice.snapshot() });
+    const watching = w.make(w.aliceKeys, { homeGraceMs: 1500, snapshot: w.clients.alice.snapshot() });
     expect(kinds(await watching.sync())).toEqual(['request']);
-    await new Promise((resolve) => setTimeout(resolve, 120));
+    await new Promise((resolve) => setTimeout(resolve, 1700));
     const events = await watching.sync();
     expect(events).toEqual([{ kind: 'home-missing', home: w.homeUrls[1], itemId: expect.any(String) }]);
     expect(await watching.sync()).toEqual([]);

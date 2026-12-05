@@ -4,6 +4,7 @@ import {
   StaticResolver,
   checkOperators,
   domainAuthHeaders,
+  domainKeyPin,
   generateSigningKey,
   generateVrfKey,
   homeAuthHeaders,
@@ -74,7 +75,7 @@ describe('a resolver holding policies to the DNS pin', () => {
   it('takes homes and server from the signed statement, not from the unsigned fields', async () => {
     const { policy, domainKey } = setup();
     const lying = { ...policy, server: 'https://evil.example', homes: ['https://evil.example'] };
-    const { resolver } = resolverFor(lying, new Map([[domain, domainKey.publicKey]]));
+    const { resolver } = resolverFor(lying, new Map([[domain, domainKeyPin(domainKey.publicKey)]]));
     const accepted = await resolver.policy(domain);
     expect(accepted.replicas).toEqual(['https://home.alpha.example', 'https://home.beta.example']);
     expect(accepted.server).toBe('https://home.alpha.example');
@@ -84,7 +85,7 @@ describe('a resolver holding policies to the DNS pin', () => {
     const { policy } = setup();
     const attacker = generateSigningKey();
     const forged = { ...policy, domainKey: attacker.publicKey, operators: signOperators(attacker, { domain, seq: 9, notAfter: farFuture, homes: [{ url: 'https://evil.example', key: attacker.publicKey }] }) };
-    const { resolver } = resolverFor(forged, new Map([[domain, policy.domainKey]]));
+    const { resolver } = resolverFor(forged, new Map([[domain, domainKeyPin(policy.domainKey)]]));
     await expect(resolver.policy(domain)).rejects.toBeInstanceOf(NotSignetDomainError);
   });
 
@@ -97,7 +98,7 @@ describe('a resolver holding policies to the DNS pin', () => {
   it('refuses a lower sequence number than one it has seen', async () => {
     const { policy, domainKey, homes } = setup();
     const newer = { ...policy, operators: signOperators(domainKey, { domain, seq: 5, notAfter: farFuture, homes }) };
-    const { resolver, served } = resolverFor(newer, new Map([[domain, domainKey.publicKey]]));
+    const { resolver, served } = resolverFor(newer, new Map([[domain, domainKeyPin(domainKey.publicKey)]]));
     await resolver.policy(domain);
     served.policy = { ...policy, operators: signOperators(domainKey, { domain, seq: 4, notAfter: farFuture, homes: homes.slice(0, 1) }) };
     // The refresh fails, so the cached newer policy is kept (Section 6.5).

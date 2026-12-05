@@ -1,4 +1,4 @@
-import { Identity, TransparencyError, domainKeyIndex, generateSigningKey, serverUrlProblem, signRotation, signTreeHead } from '@signet/lib';
+import { Identity, TransparencyError, domainKeyIndex, domainKeyPin, generateSigningKey, serverUrlProblem, signRotation, signTreeHead } from '@signet/lib';
 import { LogWitnessServer } from '../log-witness';
 import { Testbed } from '../testbed';
 
@@ -22,8 +22,8 @@ describe('the domain key in the transparency log (Sections 5.3.1 and 6.5)', () =
       expect(leaf).toMatchObject({ kind: 'domain-key', domain: 'beta.test', domainKey: bed.domainKey('beta.test').publicKey });
       // The test servers listen on localhost, outside their domain, so their policy carries the signed server URLs (Section 6.4).
       const policy = bed.server('beta.test').policy;
-      expect(serverUrlProblem(policy, policy.domainKey, false)).toBeNull();
-      expect(serverUrlProblem({ ...policy, server: 'http://elsewhere.example' }, policy.domainKey, false)).toContain('serverSig');
+      expect(serverUrlProblem(policy, domainKeyPin(policy.domainKey), false)).toBeNull();
+      expect(serverUrlProblem({ ...policy, server: 'http://elsewhere.example' }, domainKeyPin(policy.domainKey), false)).toContain('serverSig');
     } finally {
       await bed.close();
     }

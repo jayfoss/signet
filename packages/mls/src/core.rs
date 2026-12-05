@@ -15,7 +15,8 @@ use openmls_basic_credential::SignatureKeyPair;
 use openmls_rust_crypto::OpenMlsRustCrypto;
 use openmls_traits::{random::OpenMlsRand, OpenMlsProvider};
 
-pub const CIPHERSUITE: Ciphersuite = Ciphersuite::MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519;
+/// ML-KEM-768 with X25519 (X-Wing) for key agreement and ML-DSA-44 for signatures (draft-ietf-mls-pq-ciphersuites).
+pub const CIPHERSUITE: Ciphersuite = Ciphersuite::MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44;
 
 /// Pad every encrypted message to a multiple of this many bytes so sizes leak less.
 pub const PADDING: usize = 256;
@@ -44,7 +45,7 @@ pub struct Signed<'a> {
 
 impl Signed<'_> {
     fn signer(&self) -> SignatureKeyPair {
-        SignatureKeyPair::from_raw(SignatureScheme::ED25519, self.private_key.to_vec(), self.public_key.to_vec())
+        SignatureKeyPair::from_raw(SignatureScheme::MLDSA44, self.private_key.to_vec(), self.public_key.to_vec())
     }
 
     fn credential(&self) -> CredentialWithKey {

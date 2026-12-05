@@ -1,16 +1,17 @@
 /**
  * Threads are MLS groups (RFC 9420), run by the Rust core in packages/mls on OpenMLS. Every leaf
- * uses its client's own certified Ed25519 key. The core never decides who is allowed in: it reports
+ * signs with the ML-DSA half of its client's certified hybrid signing key. The core never decides who is allowed in: it reports
  * the credentials a welcome or commit carries, Signet checks each against its owner's log, and only
  * then is the change applied.
  */
 import { createHash } from 'node:crypto';
+import { mlsPublicKey, mlsSigningKey } from './crypto';
 import { b64u, canonicalJson, fromB64u, utf8 } from './encoding';
 import type { ClientKeys } from './identity';
 import type { NativeMe, NativeMember } from './native';
 import { native } from './native';
 
-export const CIPHER_SUITE = 'MLS_128_DHKEMX25519_AES128GCM_SHA256_Ed25519';
+export const CIPHER_SUITE = 'MLS_128_MLKEM768X25519_CHACHA20POLY1305_SHA384_MLDSA44';
 
 export class MlsError extends Error {}
 
@@ -116,7 +117,7 @@ export function checkKeyPackage(cert: MemberKeys, claimed: ClaimedKeyPackage): v
   if (member.principal !== cert.principal || member.clientId !== cert.clientId || claimed.clientId !== cert.clientId) {
     throw new MlsError(`key package does not belong to ${cert.principal}/${cert.clientId}`);
   }
-  if (member.signatureKey !== cert.sigKey) throw new MlsError(`key package for ${cert.clientId} is not signed with its certified key`);
+  if (member.signatureKey !== mlsPublicKey(cert.sigKey)) throw new MlsError(`key package for ${cert.clientId} is not signed with its certified key`);
 }
 
 /** One client's MLS key store: its key packages and every group it's in, as one serialized blob. */
@@ -127,7 +128,7 @@ export class MlsSession {
   ) {}
 
   private get me(): NativeMe {
-    return { identity: identityOf(this.keys.cert), privateKey: this.keys.signing.privateKey, publicKey: this.keys.signing.publicKey };
+    return { identity: identityOf(this.keys.cert), ...mlsSigningKey(this.keys.signing) };
   }
 
   keyPackage(lastResort = false): string {

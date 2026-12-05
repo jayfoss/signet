@@ -152,9 +152,9 @@ export const DEFAULT_LIMITS: Limits = {
 };
 
 const PAIRING_TTL_MS = 10 * 60_000;
-const PAIRING_MESSAGE_BYTES = 16_384;
-/** Owner: SPAKE2 message, reply. New client: SPAKE2 message, sealed request. Nothing more fits. */
-const PAIRING_MESSAGES = { a: 2, b: 2 } as const;
+const PAIRING_MESSAGE_BYTES = 32_768;
+/** Owner: SPAKE2 message, X-Wing ciphertext, sealed reply. New client: SPAKE2 message, X-Wing key, sealed request. Nothing more fits. */
+const PAIRING_MESSAGES = { a: 3, b: 3 } as const;
 
 interface Pairing {
   principal: string;
@@ -330,6 +330,7 @@ export class SignetServer implements LegacyInbox {
   private readonly unlisted = new Set<string>();
   /** Pairing slots relaying a new client's enrollment to its owner's device, by four-digit slot. */
   private readonly pairings = new Map<string, Pairing>();
+  private stopped = false;
   private readonly vrfKey: VrfKey;
   /** Set when this server is one home of several. */
   private readonly cluster?: Cluster;
@@ -502,6 +503,8 @@ export class SignetServer implements LegacyInbox {
   }
 
   async close(): Promise<void> {
+    // An attempt in flight when the server stops finds the store closed; it leaves the queue as it is, to be retried.
+    this.stopped = true;
     if (this.sweepTimer) clearInterval(this.sweepTimer);
     // What is held goes out now, so no client is left waiting on a server that has stopped.
     await this.mix.stop();
@@ -646,7 +649,7 @@ export class SignetServer implements LegacyInbox {
 
   private postPairing(slot: string, side: 'a' | 'b', body: unknown): { ok: true } {
     const open = this.livePairing(slot);
-    if (typeof body !== 'string' || body.length > PAIRING_MESSAGE_BYTES) throw new HttpError(400, 'a pairing message is a string of at most 16 KB');
+    if (typeof body !== 'string' || body.length > PAIRING_MESSAGE_BYTES) throw new HttpError(400, 'a pairing message is a string of at most 32 KB');
     if (open.messages[side].length >= PAIRING_MESSAGES[side]) throw new HttpError(409, 'this pairing slot has already been used');
     open.messages[side].push(body);
     return { ok: true };
@@ -1537,6 +1540,7 @@ export class SignetServer implements LegacyInbox {
       const delivery = entry.delivery as Delivery;
       this.relayOnce(entry.domain, delivery, entry.home).then(
         (result) => {
+          if (this.stopped) return;
           this.store.removeOutbound(entry.id);
           // The other homes still being retried for this delivery no longer risk a bounce.
           if (entry.home) for (const other of this.siblings(entry)) this.store.saveOutbound({ ...other, accepted: true });
@@ -1546,6 +1550,7 @@ export class SignetServer implements LegacyInbox {
           }
         },
         (error: unknown) => {
+          if (this.stopped) return;
           const delays = this.options.retryDelaysMs ?? DEFAULT_RETRY_DELAYS;
           const attempt = entry.attempt + 1;
           const current = this.store.outbound().find((queued) => queued.id === entry.id) ?? entry;

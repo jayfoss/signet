@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolveTxt } from 'node:dns/promises';
+import { domainKeyPin } from './crypto';
 import type { DomainPolicy } from './directory';
 import { HomeRegistry, failoverFetch } from './homes';
 import { OperatorsError, checkOperators } from './operators';
@@ -112,7 +113,7 @@ abstract class CachingResolver implements Resolver {
    */
   private vet(domain: string, policy: DomainPolicy): boolean {
     const pin = this.pinnedKey(domain);
-    if (pin !== undefined && policy.domainKey !== pin) return false;
+    if (pin !== undefined && domainKeyPin(policy.domainKey) !== pin) return false;
     if (!policy.operators) return !this.checksServerUrls || serverUrlProblem(policy, pin, true) === null;
     if (pin === undefined) return false;
     try {

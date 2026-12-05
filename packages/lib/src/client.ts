@@ -7,7 +7,7 @@ import { clientAuthHeaders } from './auth';
 import type { Directory, Grant, SignedView, ViewMember } from './cards';
 import { cardHash, cardKeyHistory, verifyView, viewHash, viewMember } from './cards';
 import type { Ciphertext, Sealed } from './crypto';
-import { decrypt, encrypt, open, padPlaintext, randomId, randomSecret, seal, sha256, unpadPlaintext } from './crypto';
+import { decrypt, encrypt, mlsPublicKey, open, padPlaintext, randomId, randomSecret, seal, sha256, unpadPlaintext } from './crypto';
 import type { ContactCard, DirectoryEntry, DomainPolicy, EnrolledEntry } from './directory';
 import {
   HiddenAddressError,
@@ -987,7 +987,7 @@ export class SignetClient {
     const humansOnly = this.isHumansOnly(id);
     const reading = (member: Member) => {
       const current = viewMember(directories.get(member.principal)?.view, member.clientId);
-      return current !== undefined && current.sigKey === member.signatureKey && eligible(current, humansOnly);
+      return current !== undefined && mlsPublicKey(current.sigKey) === member.signatureKey && eligible(current, humansOnly);
     };
     const removed = members.filter((member) => member.clientId !== this.keys.cert.clientId && !reading(member));
     const present = new Set(members.map((member) => member.clientId));
@@ -1510,7 +1510,7 @@ export class SignetClient {
   private async checkMember(member: Member): Promise<{ directory: Directory; member: ViewMember }> {
     const directory = await this.require(member.principal);
     const current = viewMember(directory.view, member.clientId);
-    if (!current || current.sigKey !== member.signatureKey) throw new Error(`${member.principal}/${member.clientId} is not a current client`);
+    if (!current || mlsPublicKey(current.sigKey) !== member.signatureKey) throw new Error(`${member.principal}/${member.clientId} is not a current client`);
     return { directory, member: current };
   }
 

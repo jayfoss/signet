@@ -7,7 +7,7 @@ import type { ClientKeys } from './identity';
 import type { Intent } from './intents';
 import { checkIntentAuthority, verifyIntentAuthority } from './intents';
 
-export const MAX_REQUEST_BYTES = 8192;
+export const MAX_REQUEST_BYTES = 32_768;
 export const MAX_NOTE_CHARS = 500;
 
 /** A contact's signed statement that `introduced` may reach `to` about `context`, until `expires`. */

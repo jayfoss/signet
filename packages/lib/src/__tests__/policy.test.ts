@@ -1,4 +1,4 @@
-import { generateSigningKey } from '../crypto';
+import { domainKeyPin, generateSigningKey } from '../crypto';
 import type { DomainPolicy } from '../directory';
 import { signRotation, signServerUrls, verifyRotation } from '../policy';
 import { DnsResolver, DomainKeyChangedError, NotSignetDomainError } from '../resolver';
@@ -11,7 +11,7 @@ function resolver(policies: Record<string, DomainPolicy>, dk?: string) {
     const policy = policies[String(url)];
     return policy ? Response.json(policy) : new Response('no', { status: 404 });
   };
-  return new DnsResolver(serve as typeof fetch, async () => [[`v=signet0; host=signet.${DOMAIN}${dk ? `; dk=${dk}` : ''}`]]);
+  return new DnsResolver(serve as typeof fetch, async () => [[`v=signet0; host=signet.${DOMAIN}${dk ? `; dk=${domainKeyPin(dk)}` : ''}`]]);
 }
 
 const base = (domainKey: string, extra: Partial<DomainPolicy> = {}): DomainPolicy => ({

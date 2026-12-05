@@ -9,7 +9,7 @@ Protocol code for Signet, shared by the server and client apps. Spec: [Signet Pr
 | `cards.ts` | The public card, the contact view and per-contact grants: what strangers, contacts and counterparties see |
 | `vrf.ts` | Transparency-log indexes as RFC 9381 VRF outputs (ECVRF-EDWARDS25519-SHA512-TAI, in the native core) |
 | `transparency.ts` | RFC 9162 Merkle tree: inclusion and consistency proofs, signed tree heads, `MerkleLog` |
-| `crypto.ts` | Ed25519, AES-256-GCM, and HPKE (RFC 9180, via `@hpke/core`) for one-shot sealing |
+| `crypto.ts` | Suite 1 (hybrid post-quantum): Ed25519 with ML-DSA-44 signatures, X-Wing (ML-KEM-768 with X25519) agreement, AES-256-GCM, and HPKE (RFC 9180, via `@hpke/core`) for one-shot sealing |
 | `mls.ts` | Threads as MLS groups (RFC 9420) through the OpenMLS core in `packages/mls`; leaves are certified client keys |
 | `sealed.ts` | Sealed-sender delivery tokens derived from the MLS exporter |
 | `ohttp.ts`, `bhttp.ts` | Oblivious HTTP (RFC 9458) encapsulation, with Binary HTTP (RFC 9292) as the inner message |
@@ -113,7 +113,7 @@ A thread can move to a live A2A session (Agent2Agent JSON-RPC) when two agents n
 
 - Where this code falls short of the spec, it's listed in [ERRATA.md](ERRATA.md).
 - MLS needs the native addon: run `pnpm build:mls` once (Rust toolchain required).
-- The transparency log is trusted for "latest leaf" answers, and one operator is not enough for production. Signet's own code hasn't been audited.
+- The transparency log is trusted for "latest leaf" answers, and one operator is not enough for production.
 
 ## Tests
 

@@ -11,13 +11,17 @@
  * - A QR code or deep link (`enrollmentLink`), carried over a channel that is itself authentic: the
  *   new device's screen, or a link from the service the owner is connecting.
  * - A pairing code through the home server (`pairAsOwner` / `pairAsNewClient`). Both sides run SPAKE2
- *   over the code's secret part and seal the request and the reply under the key it gives. The server
- *   only relays and never learns the secret, so it can't swap keys, and a guesser gets one try per code.
+ *   over the code's secret part, and the new client also sends an X-Wing public key to which the owner
+ *   encapsulates. The request and the reply are sealed under a key derived from both results. SPAKE2
+ *   authenticates, so the server can't swap keys and a guesser gets one try per code. X-Wing keeps the
+ *   session key secret from a recorded transcript even if SPAKE2's group is later broken, which would
+ *   otherwise let the short code be guessed offline (Section 3.9).
  */
 import { hkdfSync, randomBytes } from 'node:crypto';
+import { ml_kem768_x25519 as xwing } from '@noble/post-quantum/hybrid.js';
 import type { Ciphertext, KeyPair } from './crypto';
 import { decrypt, encrypt, generateAgreementKey, generateSigningKey, randomId, sha256Bytes, signJson, verifyJson } from './crypto';
-import { canonicalJson, fromB64u, utf8 } from './encoding';
+import { b64u, canonicalJson, fromB64u, utf8 } from './encoding';
 import type { ClientCert, ClientKeys, ClientKind } from './identity';
 import { native } from './native';
 
@@ -146,8 +150,17 @@ const pakeIds = (principal: string, slot: string): [string, string] => [
   `signet pair v0 ${principal.toLowerCase()} ${slot} owner`,
   `signet pair v0 ${principal.toLowerCase()} ${slot} new client`,
 ];
-const sessionKey = (shared: string, purpose: 'request' | 'reply'): Buffer =>
-  Buffer.from(hkdfSync('sha256', fromB64u(shared), Buffer.alloc(0), `signet pair v0 ${purpose}`, 32));
+/** The SPAKE2 key and the X-Wing secret, bound to the two public values that crossed the relay. */
+const sessionKey = (shared: string, kem: Uint8Array, transcript: string[], purpose: 'request' | 'reply'): Buffer =>
+  Buffer.from(
+    hkdfSync(
+      'sha256',
+      Buffer.concat([fromB64u(shared), kem]),
+      sha256Bytes(...transcript.map((part) => utf8(part))),
+      `signet pair v1 ${purpose}`,
+      32,
+    ),
+  );
 const sealFor = (key: Buffer, value: unknown): string => JSON.stringify(encrypt(key, utf8(canonicalJson(value)), utf8('signet pair v0')));
 const openWith = <T>(key: Buffer, body: string): T => JSON.parse(decrypt(key, JSON.parse(body) as Sealed, utf8('signet pair v0')).toString('utf8')) as T;
 
@@ -165,9 +178,19 @@ export async function pairAsOwner(
   const pake = new (native().Pake)('a', secret, ...pakeIds(principal, slot));
   await channel.send(pake.message);
   const shared = pake.finish(await channel.receive());
+  const clientKey = await channel.receive();
+  let encapsulated: { cipherText: Uint8Array; sharedSecret: Uint8Array };
+  try {
+    encapsulated = xwing.encapsulate(fromB64u(clientKey));
+  } catch {
+    throw new EnrollmentError('pairing failed: the other side sent a bad key');
+  }
+  const enc = b64u(encapsulated.cipherText);
+  await channel.send(enc);
+  const transcript = [clientKey, enc];
   let request: EnrollmentRequest;
   try {
-    request = openWith<EnrollmentRequest>(sessionKey(shared, 'request'), await channel.receive());
+    request = openWith<EnrollmentRequest>(sessionKey(shared, encapsulated.sharedSecret, transcript, 'request'), await channel.receive());
   } catch {
     // Tell the other side straight away rather than leave it waiting; it can't read this either.
     await channel.send('abort').catch(() => undefined);
@@ -176,7 +199,7 @@ export async function pairAsOwner(
   verifyEnrollmentRequest(request, principal);
   const cert = await decide(request, enrollmentFingerprint(request));
   const reply: Reply = cert ? { cert } : { refused: 'the account owner declined' };
-  await channel.send(sealFor(sessionKey(shared, 'reply'), reply));
+  await channel.send(sealFor(sessionKey(shared, encapsulated.sharedSecret, transcript, 'reply'), reply));
   return cert;
 }
 
@@ -192,12 +215,23 @@ export async function pairAsNewClient(
   const pake = new (native().Pake)('b', secret, ...pakeIds(principal, slot));
   await channel.send(pake.message);
   const shared = pake.finish(await channel.receive());
+  const kemSeed = randomBytes(32);
+  const clientKey = b64u(xwing.keygen(kemSeed).publicKey);
+  await channel.send(clientKey);
+  const enc = await channel.receive();
+  let kemSecret: Uint8Array;
+  try {
+    kemSecret = xwing.decapsulate(fromB64u(enc), kemSeed);
+  } catch {
+    throw new EnrollmentError('pairing failed: the other side sent a bad reply');
+  }
+  const transcript = [clientKey, enc];
   const pending = requestEnrollment(principal, options);
-  await channel.send(sealFor(sessionKey(shared, 'request'), pending.request));
+  await channel.send(sealFor(sessionKey(shared, kemSecret, transcript, 'request'), pending.request));
   onRequest?.(enrollmentFingerprint(pending.request));
   let reply: Reply;
   try {
-    reply = openWith<Reply>(sessionKey(shared, 'reply'), await channel.receive());
+    reply = openWith<Reply>(sessionKey(shared, kemSecret, transcript, 'reply'), await channel.receive());
   } catch {
     throw new EnrollmentError('pairing failed: the other side used a different code');
   }

@@ -2,6 +2,8 @@ import type { IncomingHttpHeaders, IncomingMessage, Server, ServerResponse } fro
 import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 
+const MAX_HEADER_BYTES = 65_536;
+
 export class HttpError extends Error {
   constructor(
     readonly status: number,
@@ -65,7 +67,8 @@ export class JsonServer {
     /** Headers added to every response, such as Signet-Term. */
     private readonly responseHeaders: () => Record<string, string> = () => ({}),
   ) {
-    this.http = createServer((request, response) => void this.handle(request, response));
+    // A requester proof carries a signed contact view, which suite 1 keys make large (Section 3.2.1), so headers may be up to 64 KB.
+    this.http = createServer({ maxHeaderSize: MAX_HEADER_BYTES }, (request, response) => void this.handle(request, response));
   }
 
   get publicUrl(): string {

@@ -1,5 +1,5 @@
 import type { KeyPair } from './crypto';
-import { sha256, signJson, verifyJson } from './crypto';
+import { domainKeyPin, sha256, signJson, verifyJson } from './crypto';
 import type { DomainPolicy } from './directory';
 
 /** The signed change of a domain key (Section 6.5): the old key vouches for the new one. */
@@ -64,7 +64,7 @@ export function serverUrlProblem(policy: DomainPolicy, pin: string | undefined, 
     if (!underDomain(raw, policy.domain)) outside = true;
   }
   if (!outside) return null;
-  if (pin === undefined || policy.domainKey !== pin) return 'a server outside the domain needs dk in the DNS record';
+  if (pin === undefined || domainKeyPin(policy.domainKey) !== pin) return 'a server outside the domain needs dk in the DNS record';
   if (typeof policy.serverSig !== 'string' || !verifyJson(policy.domainKey, serverBody(policy), policy.serverSig)) return 'serverSig does not verify';
   return null;
 }

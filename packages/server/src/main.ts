@@ -61,7 +61,7 @@ import { ClusterWitness } from './witness';
  * SIGNET_OPERATORS            the owner's signed statement, as JSON or a path to a file of it
  * SIGNET_DOMAIN_PUBLIC_KEY    the domain's public key
  * SIGNET_REGISTRAR_URL        the owner's registrar
- * Resolvers also read SIGNET_STATIC_PINS, JSON {"domain": "publicKey"}, the way a dk field pins a domain in DNS.
+ * Resolvers also read SIGNET_STATIC_PINS, JSON {"domain": "dk"}, where dk is the b64u SHA-256 of the domain key, as a dk field in DNS (Section 6.3).
  *
  * The owner runs "registrar" with SIGNET_DOMAIN, SIGNET_KEY (the domain key), SIGNET_LOG, SIGNET_VRF_KEY,
  * SIGNET_OPERATORS and SIGNET_REGISTRAR_APPROVE (comma-separated addresses it may enroll), and signs the statement

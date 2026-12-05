@@ -1,6 +1,6 @@
 import type { Directory } from '../cards';
 import { viewHash, viewMember } from '../cards';
-import { open, seal } from '../crypto';
+import { mlsPublicKey, open, seal } from '../crypto';
 import { utf8 } from '../encoding';
 import type { ClientKeys } from '../identity';
 import { Identity } from '../identity';
@@ -130,7 +130,7 @@ describe('MLS threads (OpenMLS)', () => {
     const fromClerk = agent.encrypt(thread, utf8('Tuesday 3pm?'));
     const read = alice.decrypt(thread, fromClerk);
     expect(read.plaintext.toString()).toBe('Tuesday 3pm?');
-    expect(read.sender).toMatchObject({ clientId: clerk.cert.clientId, signatureKey: clerk.cert.sigKey });
+    expect(read.sender).toMatchObject({ clientId: clerk.cert.clientId, signatureKey: mlsPublicKey(clerk.cert.sigKey) });
 
     const clerkLeaf = jerzy.members(thread).find((m) => m.clientId === clerk.cert.clientId)?.leafIndex ?? -1;
     const { commit } = jerzy.commit(thread, [clerkLeaf], []);

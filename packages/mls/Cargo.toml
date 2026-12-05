@@ -11,10 +11,10 @@ description = "Signet's native crypto: MLS (RFC 9420, via OpenMLS), ECVRF (RFC 9
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-openmls = "0.9"
-openmls_rust_crypto = "0.6"
-openmls_basic_credential = "0.6"
-openmls_traits = "0.6"
+openmls = { version = "0.9", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_rust_crypto = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_basic_credential = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
+openmls_traits = { version = "0.6", features = ["draft-ietf-mls-pq-ciphersuites"] }
 napi = { version = "3", default-features = false, features = ["napi8"] }
 napi-derive = "3"
 base64 = "0.22"

@@ -2,7 +2,7 @@
 export const ENVELOPE_PAD = 1024;
 
 /** Deliveries to a domain that is sent cover are padded to this many bytes instead (Section 10.6.2). */
-export const COVER_CELL = 4096;
+export const COVER_CELL = 32_768;
 
 const PAD_MEMBER = ',"pad":""'.length;
 
